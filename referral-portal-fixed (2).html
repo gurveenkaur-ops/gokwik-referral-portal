@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoKwik Referral Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* GoKwik Dark Theme — matches screenshot */
+  --gk-orange: #FF5C00;
+  --gk-orange2: #FF7A2E;
+  --gk-orange-bg: rgba(255,92,0,0.13);
+  --gk-orange-border: rgba(255,92,0,0.38);
+
+  /* Dark content area */
+  --bg: #181818;
+  --bg2: #222222;
+  --bg3: #2C2C2C;
+  --bg4: #363636;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #F2F2F2;
+  --text2: #A8A8A8;
+  --text3: #5A5A5A;
+
+  /* Dark sidebar */
+  --navy: #111111;
+  --navy2: #191919;
+  --navy3: #222222;
+  --navy-light: rgba(255,255,255,0.06);
+  --navy-lighter: rgba(255,255,255,0.10);
+
+  /* Semantic */
+  --green: #22C78A;
+  --green-bg: rgba(34,199,138,0.12);
+  --green-border: rgba(34,199,138,0.30);
+  --amber: #F0A030;
+  --amber-bg: rgba(240,160,48,0.12);
+  --amber-border: rgba(240,160,48,0.30);
+  --red: #F04060;
+  --red-bg: rgba(240,64,96,0.12);
+  --red-border: rgba(240,64,96,0.30);
+  --blue: #4A8CF0;
+  --blue-bg: rgba(74,140,240,0.12);
+  --blue-border: rgba(74,140,240,0.30);
+  --teal: #20C8C0;
+  --teal-bg: rgba(32,200,192,0.12);
+
+  --radius: 10px;
+  --radius-sm: 7px;
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --shadow: 0 2px 8px rgba(0,0,0,0.35);
+  --shadow-md: 0 6px 24px rgba(0,0,0,0.5);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+/* ── APP SHELL ── */
+.app-shell { display: flex; height: 100vh; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 220px; flex-shrink: 0;
+  background: #111111;
+  display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+}
+.sidebar-logo {
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid var(--navy-light);
+  display: flex; align-items: center; gap: 10px;
+}
+.gk-logo-icon {
+  width: 36px; height: 36px; border-radius: 9px;
+  background: var(--gk-orange);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.gk-logo-icon svg { width: 22px; height: 22px; }
+.gk-logo-text { font-size: 15px; font-weight: 800; color: white; letter-spacing: -0.2px; }
+.gk-logo-sub { font-size: 10px; color: rgba(255,255,255,0.45); margin-top: 1px; }
+
+.sidebar-user {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--navy-light);
+  display: flex; align-items: center; gap: 10px;
+}
+.user-av {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+  background: var(--gk-orange); color: white;
+}
+.user-name { font-size: 13px; font-weight: 700; color: white; }
+.user-dept { font-size: 10px; color: rgba(255,255,255,0.45); margin-top: 1px; }
+
+.sidebar-nav { flex: 1; padding: 10px 0; overflow-y: auto; }
+.nav-section-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.35); text-transform: uppercase;
+  padding: 12px 16px 5px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 14px; margin: 1px 8px; border-radius: var(--radius-sm);
+  font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.6);
+  cursor: pointer; transition: all .18s; position: relative;
+}
+.nav-item:hover { background: var(--navy-light); color: white; }
+.nav-item.active { background: var(--gk-orange); color: white; }
+.nav-icon { width: 15px; height: 15px; flex-shrink: 0; }
+.nav-badge {
+  margin-left: auto; font-size: 10px; font-weight: 700;
+  padding: 1px 6px; border-radius: 10px;
+  background: var(--gk-orange); color: white;
+}
+.nav-item.active .nav-badge { background: rgba(255,255,255,0.25); }
+
+.sidebar-footer {
+  padding: 10px 8px;
+  border-top: 1px solid var(--navy-light);
+  font-size: 10px; color: rgba(255,255,255,0.3); text-align: center;
+}
+
+/* ── MAIN ── */
+.main-content { flex: 1; overflow-y: auto; background: var(--bg); display: flex; flex-direction: column; }
+
+/* TOP BAR */
+.topbar {
+  background: #1A1A1A; border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding: 0 28px; height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0; position: sticky; top: 0; z-index: 50;
+}
+.role-toggle-wrap { display: flex; align-items: center; gap: 8px; }
+.viewing-label { font-size: 10px; font-weight: 600; color: var(--text3); letter-spacing: 0.05em; text-transform: uppercase; }
+.role-toggle {
+  display: flex; background: var(--navy); border-radius: 20px; padding: 3px; gap: 2px;
+  position: relative;
+}
+.role-toggle-label {
+  font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.45);
+  position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+  white-space: nowrap; background: var(--gk-orange); color: white;
+  padding: 1px 8px; border-radius: 8px; letter-spacing: 0.03em;
+}
+.rt-btn {
+  padding: 5px 16px; border-radius: 16px; border: none;
+  font-family: var(--font); font-size: 12px; font-weight: 700;
+  cursor: pointer; background: none; color: rgba(255,255,255,0.55);
+  transition: all .2s; display: flex; align-items: center; gap: 5px;
+}
+.rt-btn.active { background: white; color: var(--navy); }
+
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.btn-refer {
+  padding: 8px 18px; border-radius: var(--radius-sm);
+  background: var(--navy); border: none; color: white;
+  font-family: var(--font); font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all .2s;
+}
+.btn-refer:hover { background: var(--navy2); transform: translateY(-1px); }
+.notif-bell {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--bg3); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; position: relative; font-size: 16px;
+}
+.notif-bell:hover { background: var(--bg4); }
+.bell-dot { position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--gk-orange); border: 1.5px solid var(--bg2); }
+
+/* PANELS */
+.panel { display: none; padding: 24px 28px 40px; }
+.panel.active { display: block; }
+
+/* PAGE HEADER */
+.page-header { margin-bottom: 22px; }
+.page-title { font-size: 20px; font-weight: 800; color: var(--text); letter-spacing: -0.3px; }
+.page-sub { font-size: 12px; color: var(--text2); margin-top: 4px; }
+
+/* STAT CARDS */
+.stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 18px; box-shadow: var(--shadow); }
+.stat-card { background: var(--bg2); padding: 20px 22px; border:1px solid var(--border); }
+.stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); margin-bottom: 8px; }
+.stat-value { font-size: 32px; font-weight: 800; color: var(--text); letter-spacing: -1px; line-height: 1; }
+.stat-sub { font-size: 12px; margin-top: 6px; }
+.trend-up { color: var(--green); font-weight: 600; }
+.trend-info { color: var(--text2); }
+.trend-orange { color: var(--gk-orange); font-weight: 600; }
+
+/* BONUS BANNER */
+.bonus-banner {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+  border-radius: var(--radius); padding: 16px 20px;
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 22px; box-shadow: var(--shadow-md);
+}
+.bonus-banner-icon { font-size: 26px; flex-shrink: 0; }
+.bonus-banner-text { flex: 1; }
+.bonus-banner-title { font-size: 14px; font-weight: 700; color: white; }
+.bonus-banner-sub { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+.bonus-banner-btn {
+  padding: 8px 18px; border-radius: var(--radius-sm);
+  background: white; border: none; color: var(--navy);
+  font-family: var(--font); font-size: 12px; font-weight: 700;
+  cursor: pointer; white-space: nowrap; transition: all .15s;
+}
+.bonus-banner-btn:hover { background: var(--bg3); }
+
+/* TWO-COL GRID */
+.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.dash-section-title { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); margin-bottom: 12px; }
+
+/* PENDING ACTIONS */
+.pending-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 8px; display: flex; align-items: flex-start; gap: 11px; transition: border-color .15s; }
+.pending-card:hover { border-color: var(--border2); }
+.pending-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.pending-info { flex: 1; }
+.pending-title { font-size: 13px; font-weight: 700; color: var(--text); }
+.pending-sub { font-size: 11px; color: var(--text2); margin-top: 2px; }
+.pending-btn { padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border2); background: var(--bg3); color: var(--text2); font-family: var(--font); font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all .15s; flex-shrink: 0; }
+.pending-btn:hover { background: var(--navy); color: white; border-color: var(--navy); }
+
+/* CONVERSION INSIGHTS */
+.insight-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+.insight-icon { font-size: 18px; flex-shrink: 0; }
+.insight-info { flex: 1; }
+.insight-title { font-size: 13px; font-weight: 700; color: var(--text); }
+.insight-sub { font-size: 11px; color: var(--text2); margin-top: 2px; line-height: 1.4; }
+.insight-value { font-size: 14px; font-weight: 800; flex-shrink: 0; text-align: right; }
+
+/* RIGHT COLUMN */
+.activity-list { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 18px; }
+.activity-item { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 10px; }
+.activity-item:last-child { border-bottom: none; }
+.act-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.act-text { flex: 1; }
+.act-title { font-size: 12px; font-weight: 600; color: var(--text); }
+.act-time { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+/* BONUS STRUCTURE */
+.bonus-table { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.bonus-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 12px; }
+.bonus-row:last-child { border-bottom: none; }
+.bonus-label { color: var(--text2); font-weight: 500; }
+.bonus-val { font-weight: 700; color: var(--navy); }
+.bonus-val.orange { color: var(--gk-orange); }
+
+/* PILLS */
+.pill { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px; white-space: nowrap; letter-spacing: 0.02em; border: 1px solid; }
+.p-orange { background: var(--gk-orange-bg); color: var(--gk-orange); border-color: var(--gk-orange-border); }
+.p-green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+.p-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+.p-red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+.p-blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-border); }
+.p-teal { background: var(--teal-bg); color: var(--teal); border-color: rgba(8,145,178,0.25); }
+.p-navy { background: var(--navy); color: white; border-color: var(--navy); }
+.p-gray { background: var(--bg3); color: var(--text2); border-color: var(--border2); }
+
+/* REFERRAL CARDS */
+.ref-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 16px; cursor: pointer; transition: all .18s; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 13px; box-shadow: var(--shadow);
+}
+.ref-card:hover { border-color: var(--border2); box-shadow: var(--shadow-md); }
+.ref-av { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.ref-info { flex: 1; }
+.ref-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.ref-role { font-size: 11px; color: var(--text3); margin-top: 1px; }
+.pip-track { display: flex; gap: 3px; margin-top: 7px; }
+.pip-seg { height: 3px; width: 26px; border-radius: 2px; background: var(--bg4); }
+.pip-seg.done { background: var(--navy); }
+.pip-seg.active { background: var(--gk-orange); }
+.ref-meta { display: flex; gap: 10px; margin-top: 4px; }
+.ref-meta-item { font-size: 10px; color: var(--text3); }
+.ref-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+
+/* MY REFERRALS — full page */
+.ref-page-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  margin-bottom: 10px; overflow: hidden; box-shadow: var(--shadow);
+  cursor: pointer; transition: border-color .15s;
+}
+.ref-page-card:hover { border-color: var(--border2); }
+.rpc-top { display: flex; align-items: center; gap: 13px; padding: 14px 16px; }
+.rpc-bottom { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; background: var(--bg3); border-top: 1px solid var(--border); }
+.rpc-meta { font-size: 10px; color: var(--text3); }
+.rpc-action { font-size: 11px; font-weight: 600; color: var(--navy); cursor: pointer; }
+
+/* FORM */
+.form-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.form-card-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 16px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-label { font-size: 11px; font-weight: 700; color: var(--text2); }
+.form-input, .form-select, .form-textarea {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 9px 12px;
+  font-family: var(--font); font-size: 13px; color: var(--text);
+  transition: all .18s; width: 100%;
+}
+.form-input::placeholder, .form-textarea::placeholder { color: var(--text3); }
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(15,37,84,0.08);
+}
+.form-select option { background: white; }
+.form-textarea { resize: vertical; min-height: 80px; }
+.upload-zone {
+  border: 2px dashed var(--border2); border-radius: var(--radius-sm);
+  padding: 22px; text-align: center; cursor: pointer; transition: all .2s;
+  background: var(--bg);
+}
+.upload-zone:hover { border-color: var(--navy); background: var(--bg3); }
+.upload-icon { font-size: 24px; margin-bottom: 6px; }
+.upload-text { font-size: 13px; font-weight: 600; color: var(--text2); }
+.upload-sub { font-size: 11px; color: var(--text3); margin-top: 3px; }
+.btn-submit { width: 100%; padding: 12px; font-size: 14px; font-weight: 700; background: var(--navy); color: white; border: none; border-radius: var(--radius-sm); cursor: pointer; font-family: var(--font); transition: all .2s; }
+.btn-submit:hover { background: var(--navy2); }
+
+/* OPEN ROLES */
+.roles-search-bar {
+  display: flex; align-items: center;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: visible;
+  margin-bottom: 16px; box-shadow: var(--shadow);
+  position: relative;
+}
+.rsb-field { display: flex; align-items: center; gap: 7px; padding: 0 16px; height: 48px; flex-shrink: 0; position: relative; }
+.rsb-icon { font-size: 14px; flex-shrink: 0; }
+.rsb-select { background: none; border: none; color: var(--text2); font-family: var(--font); font-size: 13px; font-weight: 500; cursor: pointer; appearance: none; padding-right: 18px; outline: none; min-width: 90px; }
+.rsb-select:focus { color: var(--text); }
+.rsb-arrow { font-size: 10px; color: var(--text3); pointer-events: none; position: absolute; right: 6px; }
+.rsb-divider { width: 1px; height: 28px; background: var(--border); flex-shrink: 0; }
+.rsb-search-field { flex: 1; min-width: 0; }
+.rsb-input { background: none; border: none; color: var(--text); font-family: var(--font); font-size: 13px; outline: none; width: 100%; }
+.rsb-input::placeholder { color: var(--text3); }
+.rsb-clear { margin: 0 12px; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border2); background: none; color: var(--text3); font-family: var(--font); font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: all .15s; }
+.rsb-clear:hover { color: var(--navy); border-color: var(--navy); }
+.rsb-view-btn { padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: none; color: var(--text3); font-family: var(--font); font-size: 11px; font-weight: 600; cursor: pointer; transition: all .15s; }
+.rsb-view-btn.active, .rsb-view-btn:hover { background: var(--navy); color: white; border-color: var(--navy); }
+
+/* ROLE LIST ROW */
+.role-list-row { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 8px; overflow: hidden; transition: all .18s; cursor: pointer; box-shadow: var(--shadow); }
+.role-list-row:hover { border-color: var(--border2); box-shadow: var(--shadow-md); }
+.rlr-top { display: flex; align-items: flex-start; gap: 0; padding: 16px 18px; }
+.rlr-left { flex: 1; min-width: 0; }
+.rlr-title { font-size: 14px; font-weight: 700; color: var(--text); }
+.rlr-dept { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.rlr-meta { display: flex; gap: 16px; margin-top: 8px; flex-wrap: wrap; }
+.rlr-meta-item { font-size: 11px; color: var(--text2); display: flex; align-items: center; gap: 4px; }
+.rlr-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+.rc-tag { font-size: 10px; padding: 2px 8px; border-radius: 5px; background: var(--bg3); color: var(--text2); border: 1px solid var(--border); font-weight: 500; }
+.rlr-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; padding-left: 20px; }
+.rlr-bonus { font-size: 12px; font-weight: 700; color: var(--gk-orange); }
+.rlr-bottom { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px; border-top: 1px solid var(--border); background: var(--bg3); }
+.rlr-hm { display: flex; align-items: center; gap: 9px; }
+.rlr-hm-av { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; }
+.rlr-hm-name { font-size: 12px; font-weight: 600; color: var(--text); }
+.rlr-hm-label { font-size: 10px; color: var(--text3); }
+.rc-refer-btn { font-size: 11px; font-weight: 700; padding: 5px 13px; border-radius: 6px; border: 1px solid var(--navy); background: var(--navy); color: white; cursor: pointer; font-family: var(--font); transition: all .15s; }
+.rc-refer-btn:hover { background: var(--navy2); }
+.rc-urgency { display: flex; align-items: center; gap: 4px; font-size: 10px; }
+.urgency-dot { width: 6px; height: 6px; border-radius: 50%; }
+.urgent { background: var(--red); animation: pulse 1.5s ease-in-out infinite; }
+.normal { background: var(--green); }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+/* ROLES GRID */
+.roles-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.role-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; cursor: pointer; transition: all .18s; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.role-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--navy); opacity: 0; transition: opacity .2s; }
+.role-card:hover { border-color: var(--border2); box-shadow: var(--shadow-md); }
+.role-card:hover::before { opacity: 1; }
+.rc-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 6px; }
+.rc-title { font-size: 13px; font-weight: 700; color: var(--text); }
+.rc-dept { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.rc-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+.rc-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+.rc-meta { font-size: 10px; color: var(--text3); }
+
+/* KANBAN */
+.kanban { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; }
+.k-col { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); padding: 11px 9px; }
+.k-col-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.k-col-title { font-size: 10px; font-weight: 700; color: var(--text2); letter-spacing: 0.07em; text-transform: uppercase; }
+.k-count { font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 10px; }
+.k-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; margin-bottom: 7px; cursor: pointer; transition: all .18s; box-shadow: var(--shadow); }
+.k-card:hover { border-color: var(--border2); box-shadow: var(--shadow-md); }
+.k-name { font-size: 12px; font-weight: 700; color: var(--text); }
+.k-role { font-size: 10px; color: var(--text3); margin: 2px 0 5px; }
+.k-refby { font-size: 10px; color: var(--text3); }
+.k-score { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; float: right; }
+.ks-high { background: var(--green-bg); color: var(--green); }
+.ks-med { background: var(--amber-bg); color: var(--amber); }
+.ks-low { background: var(--red-bg); color: var(--red); }
+.k-btns { display: flex; gap: 4px; margin-top: 7px; }
+.k-btn { font-size: 10px; padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border2); background: none; cursor: pointer; font-family: var(--font); color: var(--text2); transition: all .15s; }
+.k-btn:hover { background: var(--bg3); }
+.k-btn.kbg:hover { border-color: var(--green-border); color: var(--green); background: var(--green-bg); }
+.k-btn.kbr:hover { border-color: var(--red-border); color: var(--red); background: var(--red-bg); }
+.k-btn.kbn:hover { border-color: var(--navy); color: var(--navy); background: var(--blue-bg); }
+
+/* FILTERS */
+.filters-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; align-items: center; }
+.filter-select-sm { font-size: 12px; padding: 6px 11px; border-radius: 20px; border: 1px solid var(--border2); background: var(--bg2); color: var(--text2); cursor: pointer; font-family: var(--font); }
+.search-box { flex: 1; max-width: 200px; background: var(--bg2); border: 1px solid var(--border2); border-radius: 20px; padding: 6px 12px; font-family: var(--font); font-size: 12px; color: var(--text); }
+.search-box::placeholder { color: var(--text3); }
+.search-box:focus { outline: none; border-color: var(--navy); }
+
+/* LEADERBOARD */
+.lb-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.lb-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); transition: background .15s; cursor: pointer; }
+.lb-row:last-child { border-bottom: none; }
+.lb-row:hover { background: var(--bg3); }
+.lb-row.me { background: var(--gk-orange-bg); border-left: 3px solid var(--gk-orange); }
+.lb-rank { font-size: 14px; font-weight: 800; width: 24px; text-align: center; }
+.rank-1 { color: #D97706; }
+.rank-2 { color: #64748B; }
+.rank-3 { color: #92400E; }
+.lb-av { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+.lb-info { flex: 1; }
+.lb-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.lb-dept { font-size: 10px; color: var(--text3); }
+.lb-bar-bg { height: 3px; background: var(--bg4); border-radius: 2px; margin-top: 5px; }
+.lb-bar-fill { height: 3px; background: linear-gradient(90deg, var(--navy), var(--gk-orange)); border-radius: 2px; }
+.lb-pts { font-size: 13px; font-weight: 800; color: var(--text2); text-align: right; min-width: 60px; }
+.lb-hires { font-size: 10px; color: var(--green); }
+
+/* ANALYTICS */
+.analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.chart-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+.chart-title { font-size: 10px; font-weight: 700; color: var(--text3); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.08em; }
+.big-metric { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; }
+.big-metric-sub { font-size: 12px; color: var(--text3); margin-top: 4px; }
+.big-metric-trend { font-size: 12px; font-weight: 600; margin-top: 8px; }
+.bar-chart { display: flex; align-items: flex-end; gap: 7px; height: 90px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.bar-fill { width: 100%; border-radius: 4px 4px 0 0; background: linear-gradient(to top, var(--navy), var(--navy2)); transition: opacity .2s; cursor: pointer; }
+.bar-fill:hover { opacity: 0.7; }
+.bar-lbl { font-size: 9px; color: var(--text3); }
+.funnel-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+.funnel-label { font-size: 11px; color: var(--text2); width: 68px; text-align: right; flex-shrink: 0; font-weight: 500; }
+.funnel-track { flex: 1; height: 22px; background: var(--bg3); border-radius: 4px; overflow: hidden; }
+.funnel-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding: 0 9px; font-size: 11px; font-weight: 700; color: white; }
+
+/* TIMELINE */
+.timeline { padding: 2px 0; }
+.tl-item { display: flex; gap: 12px; margin-bottom: 15px; position: relative; }
+.tl-item::before { content: ''; position: absolute; left: 9px; top: 20px; width: 1px; height: calc(100% + 2px); background: var(--border); }
+.tl-item:last-child::before { display: none; }
+.tl-dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; }
+.td-done { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+.td-active { border-color: var(--gk-orange); background: var(--gk-orange-bg); color: var(--gk-orange); }
+.td-pending { border-color: var(--border2); background: var(--bg3); color: var(--text3); }
+.tl-label { font-size: 12px; font-weight: 600; color: var(--text); }
+.tl-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.tl-date { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+/* REWARDS */
+.reward-hero { background: linear-gradient(135deg, var(--navy), var(--navy2)); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px; display: flex; align-items: center; gap: 16px; box-shadow: var(--shadow-md); }
+.reward-pts { font-size: 28px; font-weight: 800; color: white; letter-spacing: -0.5px; }
+.reward-pts-label { font-size: 11px; color: rgba(255,255,255,0.5); }
+.reward-cash-val { font-size: 22px; font-weight: 800; color: var(--gk-orange2); }
+.reward-cash-label { font-size: 10px; color: rgba(255,255,255,0.5); }
+.badge-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.badge-item { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; text-align: center; transition: border-color .2s; box-shadow: var(--shadow); }
+.badge-item:hover { border-color: var(--border2); }
+.badge-icon { font-size: 24px; margin-bottom: 7px; }
+.badge-name { font-size: 12px; font-weight: 700; color: var(--text); }
+.badge-sub { font-size: 10px; color: var(--text3); margin-top: 3px; }
+.badge-earned { border-color: var(--gk-orange-border); background: var(--gk-orange-bg); }
+
+/* DRAWER */
+.drawer-overlay { position: fixed; inset: 0; background: rgba(15,37,84,0.35); z-index: 100; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.drawer-overlay.open { opacity: 1; pointer-events: all; }
+.drawer { position: fixed; right: -500px; top: 0; bottom: 0; width: 480px; background: var(--bg2); border-left: 1px solid var(--border); z-index: 101; overflow-y: auto; transition: right .28s cubic-bezier(.4,0,.2,1); box-shadow: -8px 0 32px rgba(15,37,84,0.1); }
+.drawer.open { right: 0; }
+.drawer-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; position: sticky; top: 0; background: var(--bg2); z-index: 1; }
+.drawer-close { width: 30px; height: 30px; border-radius: 50%; background: var(--bg3); border: 1px solid var(--border); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--text2); }
+.drawer-close:hover { background: var(--bg4); }
+.drawer-title { font-size: 16px; font-weight: 800; color: var(--text); }
+.drawer-body { padding: 20px; }
+.drawer-section { margin-bottom: 22px; }
+.drawer-section-title { font-size: 10px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 11px; }
+.info-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+.info-row:last-child { border-bottom: none; }
+.info-key { color: var(--text3); }
+.info-val { color: var(--text); font-weight: 600; }
+.action-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.act-btn { padding: 7px 14px; border-radius: var(--radius-sm); border: 1px solid; font-size: 12px; font-weight: 600; cursor: pointer; font-family: var(--font); transition: all .15s; }
+.act-accept { border-color: var(--green-border); color: var(--green); background: var(--green-bg); }
+.act-interview { border-color: var(--navy); color: var(--navy); background: var(--blue-bg); }
+.act-reject { border-color: var(--red-border); color: var(--red); background: var(--red-bg); }
+.act-note { border-color: var(--border2); color: var(--text2); background: var(--bg3); }
+
+/* NOTIF DROPDOWN */
+.notif-dd { position: fixed; top: 56px; right: 16px; width: 300px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); z-index: 200; box-shadow: var(--shadow-md); display: none; }
+.notif-dd.open { display: block; animation: fadeUp .2s ease; }
+.notif-dd-hd { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 700; color: var(--text); display: flex; justify-content: space-between; }
+.notif-clear { font-size: 11px; color: var(--gk-orange); cursor: pointer; font-weight: 600; }
+.notif-item { padding: 10px 16px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background .15s; }
+.notif-item:last-child { border-bottom: none; }
+.notif-item:hover { background: var(--bg3); }
+.notif-item.unread { border-left: 3px solid var(--gk-orange); }
+.notif-title { font-size: 12px; font-weight: 600; color: var(--text); }
+.notif-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.notif-time { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+/* TOAST */
+.toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 999; display: flex; flex-direction: column; gap: 8px; }
+.toast { background: var(--navy); border-radius: var(--radius-sm); padding: 11px 16px; font-size: 12px; font-weight: 600; color: white; display: flex; align-items: center; gap: 9px; animation: fadeUp .25s ease; min-width: 220px; box-shadow: var(--shadow-md); }
+.toast-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+.anim { animation: fadeUp .35s ease both; }
+.d1{animation-delay:.05s} .d2{animation-delay:.1s} .d3{animation-delay:.15s} .d4{animation-delay:.2s} .d5{animation-delay:.25s}
+
+.section-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.section-title { font-size: 13px; font-weight: 700; color: var(--text); }
+.see-all { font-size: 11px; color: var(--navy); cursor: pointer; background: none; border: none; font-family: var(--font); font-weight: 700; }
+.see-all:hover { text-decoration: underline; }
+
+.empty-state { text-align: center; padding: 48px 24px; }
+.two-col { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; }
+
+/* SLACK TOOL */
+.slack-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 10px; box-shadow: var(--shadow); }
+.slack-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.slack-icon { width: 32px; height: 32px; border-radius: 8px; background: #4A154B; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.slack-title { font-size: 14px; font-weight: 700; color: var(--text); }
+.slack-sub { font-size: 11px; color: var(--text3); }
+.slack-toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.slack-toggle-row:last-child { border-bottom: none; }
+.slack-toggle-label { font-size: 13px; font-weight: 500; color: var(--text); }
+.slack-toggle-sub { font-size: 11px; color: var(--text3); margin-top: 1px; }
+.toggle-switch { width: 36px; height: 20px; border-radius: 10px; background: var(--bg4); border: 1px solid var(--border2); cursor: pointer; position: relative; transition: background .2s; flex-shrink: 0; }
+.toggle-switch.on { background: var(--navy); border-color: var(--navy); }
+.toggle-knob { width: 14px; height: 14px; border-radius: 50%; background: white; position: absolute; top: 2px; left: 2px; transition: left .2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+.toggle-switch.on .toggle-knob { left: 18px; }
+
+/* SLACK BOT MESSAGE BUBBLES */
+.slack-msg-bubble { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.slack-msg-header { display: flex; align-items: center; gap: 8px; padding: 10px 12px 0; }
+.slack-bot-av { width: 22px; height: 22px; border-radius: 5px; background: #4A154B; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.slack-bot-name { font-size: 12px; font-weight: 700; color: var(--text); }
+.slack-msg-time { font-size: 10px; color: var(--text3); margin-left: 4px; }
+.slack-msg-body { display: flex; margin: 8px 12px 12px; border-radius: 4px; overflow: hidden; }
+.slack-msg-bar { width: 4px; flex-shrink: 0; background: var(--green); border-radius: 2px 0 0 2px; }
+.slack-msg-content { flex: 1; padding: 8px 12px; background: var(--bg4); border-radius: 0 4px 4px 0; }
+.slack-msg-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.slack-msg-line { display: flex; gap: 8px; margin-bottom: 4px; font-size: 11px; }
+.slack-msg-key { color: var(--text3); min-width: 80px; flex-shrink: 0; font-weight: 500; }
+.slack-msg-val { color: var(--text2); font-weight: 500; }
+
+
+/* ── FILTER POPOVERS ── */
+.rsb-filter-btn {
+  display: flex; align-items: center; gap: 7px;
+  padding: 0 16px; height: 48px; cursor: pointer;
+  background: none; border: none; font-family: var(--font);
+  font-size: 13px; font-weight: 500; color: var(--text2);
+  position: relative; white-space: nowrap; flex-shrink: 0;
+  transition: color .15s;
+}
+.rsb-filter-btn:hover { color: var(--text); }
+.rsb-filter-btn.has-selection { color: var(--gk-orange); font-weight: 700; }
+.rsb-filter-btn .rsb-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--gk-orange); color: white;
+  font-size: 9px; font-weight: 800; margin-left: 2px;
+}
+.filter-popover {
+  position: fixed;
+  background: var(--bg2); border: 1px solid var(--border2);
+  border-radius: var(--radius); box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  z-index: 99999; min-width: 210px; overflow: hidden;
+  display: none; pointer-events: all;
+}
+.filter-popover.open { display: block; animation: fadeUp .15s ease; }
+.fp-header {
+  padding: 10px 14px 8px;
+  font-size: 9px; font-weight: 800; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text3);
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.fp-clear-btn {
+  font-size: 10px; font-weight: 700; color: var(--gk-orange);
+  background: none; border: none; cursor: pointer; font-family: var(--font);
+  letter-spacing: 0; text-transform: none;
+}
+.fp-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 14px; cursor: pointer;
+  transition: background .12s; font-size: 13px; font-weight: 500; color: var(--text2);
+}
+.fp-item:hover { background: var(--bg3); color: var(--text); }
+.fp-item.checked { color: var(--text); font-weight: 700; }
+.fp-checkbox {
+  width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0;
+  border: 1.5px solid var(--border2); background: var(--bg3);
+  display: flex; align-items: center; justify-content: center;
+  transition: all .12s;
+}
+.fp-item.checked .fp-checkbox {
+  background: var(--gk-orange); border-color: var(--gk-orange);
+}
+.fp-checkbox-tick {
+  width: 8px; height: 8px; display: none;
+}
+.fp-item.checked .fp-checkbox-tick { display: block; }
+
+.rsb-fp-wrap { position: relative; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="gk-logo-icon">
+        <!-- GoKwik proper diamond logo -->
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="8" fill="#FF5C00"/>
+          <!-- Diamond shape -->
+          <path d="M18 5 L31 14 L26 31 L10 31 L5 14 Z" fill="white" opacity="0.15"/>
+          <path d="M18 8 L29 16 L25 29 L11 29 L7 16 Z" fill="none" stroke="white" stroke-width="1.5" opacity="0.6"/>
+          <!-- GK letters -->
+          <text x="18" y="23" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="800" fill="white" letter-spacing="-0.5">GK</text>
+        </svg>
+      </div>
+      <div>
+        <div class="gk-logo-text">GoKwik</div>
+        <div class="gk-logo-sub">Referral Portal</div>
+      </div>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-av" id="user-av">PR</div>
+      <div>
+        <div class="user-name" id="user-name-sb">Priya Rao</div>
+        <div class="user-dept" id="user-dept-sb">Product · Bengaluru</div>
+      </div>
+    </div>
+
+    <!-- Employee Nav -->
+    <nav class="sidebar-nav" id="emp-nav">
+      <div class="nav-section-label">Overview</div>
+      <div class="nav-item active" onclick="nav('emp-dash',this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor" opacity=".9"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor" opacity=".9"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor" opacity=".5"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor" opacity=".5"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-section-label">Referrals</div>
+      <div class="nav-item" onclick="nav('emp-roles',this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h10M2 12h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Open Roles
+        <span class="nav-badge">9</span>
+      </div>
+      <div class="nav-item" onclick="nav('emp-submit',this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M8 5v6M5 8h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Refer Someone
+      </div>
+      <div class="nav-item" onclick="nav('emp-history',this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="6" r="4" stroke="currentColor" stroke-width="1.4"/><path d="M10 10l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        My Referrals
+        <span class="nav-badge">7</span>
+      </div>
+      <div class="nav-section-label">Engagement</div>
+      <div class="nav-item" onclick="nav('emp-rewards',this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.8 3.7L14 5.6l-3 2.9.7 4.1L8 10.5l-3.7 2.1.7-4.1L2 5.6l4.2-.9z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        Rewards
+        <span class="nav-badge">2</span>
+      </div>
+      <div class="nav-item" onclick="nav('emp-lb',this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M3 10V14M8 6V14M13 2V14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Leaderboard
+      </div>
+      <div class="nav-section-label">Tools</div>
+      <div class="nav-item" onclick="nav('emp-slack',this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="3" stroke="currentColor" stroke-width="1.4"/><path d="M5 8h6M8 5v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Slack Notifications
+        <span class="nav-badge">2</span>
+      </div>
+    </nav>
+
+    <!-- Recruiter Nav -->
+    <nav class="sidebar-nav" id="rec-nav" style="display:none">
+      <div class="nav-section-label">Menu</div>
+      <div class="nav-item active" onclick="nav('rec-dash',this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor" opacity=".9"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor" opacity=".9"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor" opacity=".5"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor" opacity=".5"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-section-label">Pipeline</div>
+      <div class="nav-item" onclick="nav('rec-pipeline',this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="2" width="3" height="12" rx="1" fill="currentColor" opacity=".5"/><rect x="6" y="4" width="3" height="10" rx="1" fill="currentColor" opacity=".7"/><rect x="11" y="1" width="3" height="13" rx="1" fill="currentColor"/></svg>
+        Kanban Board
+        <span class="nav-badge">24</span>
+      </div>
+      <div class="nav-section-label">Insights</div>
+      <div class="nav-item" onclick="nav('rec-analytics',this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M2 12L6 7l3 3 5-7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Analytics
+      </div>
+      <div class="nav-item" onclick="nav('rec-lb',this)">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M3 10V14M8 6V14M13 2V14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Top Referrers
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">GoKwik Referral Portal · Apr 2025</div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+        <div style="font-size:9px;font-weight:700;letter-spacing:0.08em;color:var(--gk-orange);text-transform:uppercase;background:var(--gk-orange-bg);border:1px solid var(--gk-orange-border);border-radius:8px;padding:1px 8px;margin-bottom:2px">Viewing as</div>
+        <div class="role-toggle">
+          <button class="rt-btn active" id="btn-emp" onclick="setRole('employee')">👤 Employee</button>
+          <button class="rt-btn" id="btn-rec" onclick="setRole('recruiter')">🎯 Recruiter</button>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-refer" onclick="nav('emp-submit',null)">+ Refer someone</button>
+        <div class="notif-bell" onclick="toggleNotif()" id="notif-btn">🔔<div class="bell-dot" id="bell-dot"></div></div>
+      </div>
+    </div>
+
+    <!-- Notif dropdown -->
+    <div class="notif-dd" id="notif-dd">
+      <div class="notif-dd-hd">Notifications <span class="notif-clear" onclick="clearNotifs()">Mark all read</span></div>
+      <div class="notif-item unread"><div class="notif-title">Vikram Nair — offer pending 3+ days</div><div class="notif-sub">Candidate hasn't responded. Expires Apr 25.</div><div class="notif-time">2 hours ago</div></div>
+      <div class="notif-item unread"><div class="notif-title">Ananya's feedback not yet in</div><div class="notif-sub">Role Deep Dive interview was 2 days ago.</div><div class="notif-time">1 day ago</div></div>
+      <div class="notif-item"><div class="notif-title">Rahul Sharma hired as SDE II</div><div class="notif-sub">Your referral bonus of ₹5,000 is processing.</div><div class="notif-time">2 days ago</div></div>
+    </div>
+
+    <main class="main-content" id="main">
+
+      <!-- ════ EMPLOYEE PANELS ════ -->
+
+      <!-- EMPLOYEE DASHBOARD -->
+      <div class="panel active" id="panel-emp-dash">
+        <div class="page-header">
+          <div class="page-title">My Dashboard</div>
+          <div class="page-sub">April 2025 · 2 pending actions require your attention</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stat-row anim">
+          <div class="stat-card"><div class="stat-label">Total Referred</div><div class="stat-value">7</div><div class="stat-sub"><span class="trend-up">↑ 2 this month</span></div></div>
+          <div class="stat-card"><div class="stat-label">Shortlisted</div><div class="stat-value">4</div><div class="stat-sub"><span class="trend-info">57% shortlist rate</span></div></div>
+          <div class="stat-card"><div class="stat-label">Hired</div><div class="stat-value">2</div><div class="stat-sub"><span class="trend-orange">28% conversion</span></div></div>
+        </div>
+
+        <!-- Bonus Banner -->
+        <div class="bonus-banner anim d1">
+          <div class="bonus-banner-icon">💰</div>
+          <div class="bonus-banner-text">
+            <div class="bonus-banner-title">1 more hire unlocks your ₹15,000 referral bonus</div>
+            <div class="bonus-banner-sub">You've made 2 successful hires this quarter. Refer a strong candidate now.</div>
+          </div>
+          <button class="bonus-banner-btn" onclick="nav('emp-roles',null)">View open roles →</button>
+        </div>
+
+        <!-- Two-col: pending actions + right column -->
+        <div class="dash-grid">
+          <!-- LEFT -->
+          <div>
+            <div class="dash-section-title">Pending Actions</div>
+            <div class="pending-card anim d1">
+              <div class="pending-icon">⚠️</div>
+              <div class="pending-info">
+                <div class="pending-title">Vikram Nair — offer pending 3+ days</div>
+                <div class="pending-sub">Candidate hasn't responded. Offer expires Apr 25.</div>
+              </div>
+              <button class="pending-btn" onclick="toast('Opening Vikram's profile…','green')">View →</button>
+            </div>
+            <div class="pending-card anim d2">
+              <div class="pending-icon">📋</div>
+              <div class="pending-info">
+                <div class="pending-title">Ananya's Role Deep Dive feedback not yet in</div>
+                <div class="pending-sub">Interview was 2 days ago. TA team still reviewing.</div>
+              </div>
+              <button class="pending-btn" onclick="toast('Opening Ananya's profile…','green')">Track →</button>
+            </div>
+
+            <div class="dash-section-title" style="margin-top:20px">Conversion Insights</div>
+            <div class="insight-card anim d2">
+              <div class="insight-icon">🎯</div>
+              <div class="insight-info">
+                <div class="insight-title">Above-average hire rate</div>
+                <div class="insight-sub">Your referrals convert 30% better than the company average</div>
+              </div>
+              <div class="insight-value" style="color:var(--green)">+30%</div>
+            </div>
+            <div class="insight-card anim d3">
+              <div class="insight-icon">⚠️</div>
+              <div class="insight-info">
+                <div class="insight-title">Role Deep Dive drop-off pattern</div>
+                <div class="insight-sub">3 of your referrals exited at Role Deep Dive. Brief candidates on technical depth before they go in.</div>
+              </div>
+              <div class="insight-value" style="color:var(--amber)">3<br><span style="font-size:10px;font-weight:600">exits</span></div>
+            </div>
+            <div class="insight-card anim d4">
+              <div class="insight-icon">⚡</div>
+              <div class="insight-info">
+                <div class="insight-title">Fastest hire this quarter</div>
+                <div class="insight-sub">Rahul Sharma was hired in 18 days — top 5% speed</div>
+              </div>
+              <div class="insight-value" style="color:var(--green)">18<br><span style="font-size:10px;font-weight:600">days</span></div>
+            </div>
+          </div>
+
+          <!-- RIGHT -->
+          <div>
+            <div class="dash-section-title">Recent Activity</div>
+            <div class="activity-list anim d1">
+              <div class="activity-item"><div class="act-dot" style="background:var(--green)"></div><div class="act-text"><div class="act-title">Rahul Sharma hired as SDE II</div><div class="act-time">2 days ago</div></div></div>
+              <div class="activity-item"><div class="act-dot" style="background:var(--navy)"></div><div class="act-text"><div class="act-title">Ananya Mehta moved to Role Deep Dive — I</div><div class="act-time">4 days ago</div></div></div>
+              <div class="activity-item"><div class="act-dot" style="background:var(--amber)"></div><div class="act-text"><div class="act-title">Offer released for Vikram Nair — awaiting acceptance</div><div class="act-time">1 week ago</div></div></div>
+              <div class="activity-item"><div class="act-dot" style="background:var(--teal)"></div><div class="act-text"><div class="act-title">Deepa Iyer shortlisted by TA team</div><div class="act-time">2 weeks ago</div></div></div>
+            </div>
+
+            <div class="dash-section-title" style="margin-top:6px">Referral Bonus Structure</div>
+            <div class="bonus-table anim d2">
+              <div class="bonus-row"><span class="bonus-label">Candidate shortlisted</span><span class="bonus-val">Acknowledged by TA</span></div>
+              <div class="bonus-row"><span class="bonus-label">1st hire</span><span class="bonus-val orange">₹5,000 bonus</span></div>
+              <div class="bonus-row"><span class="bonus-label">2nd hire</span><span class="bonus-val orange">₹10,000 bonus</span></div>
+              <div class="bonus-row"><span class="bonus-label">3rd hire</span><span class="bonus-val orange">₹15,000 bonus</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MY REFERRALS -->
+      <div class="panel" id="panel-emp-history">
+        <div class="page-header">
+          <div class="page-title">My Referrals</div>
+          <div class="page-sub" id="history-sub">7 total referrals · 2 hired · 3 active</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:16px;align-items:center">
+          <select class="filter-select-sm" id="hist-filter-status" onchange="renderReferralHistory()">
+            <option value="">All status</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer Extended">Offer Extended</option>
+            <option value="Hired">Hired</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+          <select class="filter-select-sm" id="hist-filter-role" onchange="renderReferralHistory()">
+            <option value="">All roles</option>
+          </select>
+          <span style="margin-left:auto;font-size:11px;color:var(--text3)" id="hist-count-label"></span>
+        </div>
+        <div id="referral-history-list"></div>
+      </div>
+
+      <!-- REWARDS -->
+      <div class="panel" id="panel-emp-rewards">
+        <div class="page-header">
+          <div class="page-title">Rewards &amp; Badges</div>
+          <div class="page-sub">Your earnings, points, and achievement badges</div>
+        </div>
+
+        <!-- Hero -->
+        <div class="reward-hero anim" style="justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:16px">
+            <div style="font-size:36px">🏆</div>
+            <div>
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:4px">Your Reward Points</div>
+              <div class="reward-pts">2,400 pts</div>
+              <div class="reward-pts-label">Earned across 7 referrals</div>
+            </div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:4px">Cash Value</div>
+            <div class="reward-cash-val">₹25,000</div>
+            <div class="reward-cash-label">₹5K paid · ₹20K pending</div>
+            <div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end">
+              <span class="pill p-green">₹5,000 paid</span>
+              <span class="pill p-amber">₹20,000 pending</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col anim d1">
+          <!-- LEFT: Bonus history + points -->
+          <div>
+            <div class="dash-section-title">Bonus History</div>
+            <div class="bonus-table" style="margin-bottom:18px">
+              <div class="bonus-row" style="background:var(--green-bg)">
+                <div>
+                  <div style="font-size:12px;font-weight:700;color:var(--text)">Sunita Roy hired</div>
+                  <div style="font-size:10px;color:var(--text3);margin-top:2px">SDE II — Frontend · Jan 28, 2025</div>
+                </div>
+                <span class="pill p-green">₹5,000 paid</span>
+              </div>
+              <div class="bonus-row">
+                <div>
+                  <div style="font-size:12px;font-weight:700;color:var(--text)">Neha Sinha — Offer extended</div>
+                  <div style="font-size:10px;color:var(--text3);margin-top:2px">Product Manager · Joining May 5, 2025</div>
+                </div>
+                <span class="pill p-amber">₹20,000 processing</span>
+              </div>
+              <div class="bonus-row">
+                <div>
+                  <div style="font-size:12px;font-weight:700;color:var(--text)">Riya Sharma — Interview Round 2</div>
+                  <div style="font-size:10px;color:var(--text3);margin-top:2px">Sr. Backend Engineer · In progress</div>
+                </div>
+                <span class="pill p-blue">In pipeline</span>
+              </div>
+              <div class="bonus-row">
+                <div>
+                  <div style="font-size:12px;font-weight:700;color:var(--text)">Karan Gupta — Under Review</div>
+                  <div style="font-size:10px;color:var(--text3);margin-top:2px">Data Analyst · Submitted Apr 20</div>
+                </div>
+                <span class="pill p-gray">Pending</span>
+              </div>
+            </div>
+
+            <div class="dash-section-title">Points Breakdown</div>
+            <div class="bonus-table">
+              <div class="bonus-row"><span class="bonus-label">Profile shortlisted</span><span class="bonus-val orange">+100 pts each</span></div>
+              <div class="bonus-row"><span class="bonus-label">Candidate interviewed</span><span class="bonus-val orange">+200 pts each</span></div>
+              <div class="bonus-row"><span class="bonus-label">Successful hire</span><span class="bonus-val orange">+500 pts each</span></div>
+              <div class="bonus-row"><span class="bonus-label">Your current total</span><span class="bonus-val" style="color:var(--text);font-size:14px">2,400 pts</span></div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Badges -->
+          <div>
+            <div class="dash-section-title">Achievement Badges</div>
+            <div class="badge-grid">
+              <div class="badge-item badge-earned">
+                <div class="badge-icon">🌟</div>
+                <div class="badge-name">First Hire</div>
+                <div class="badge-sub">Referred your first successful hire</div>
+              </div>
+              <div class="badge-item badge-earned">
+                <div class="badge-icon">🔥</div>
+                <div class="badge-name">On a Roll</div>
+                <div class="badge-sub">2 hires in a single quarter</div>
+              </div>
+              <div class="badge-item badge-earned">
+                <div class="badge-icon">⚡</div>
+                <div class="badge-name">Speed Referrer</div>
+                <div class="badge-sub">Hire closed in under 20 days</div>
+              </div>
+              <div class="badge-item" style="opacity:0.45">
+                <div class="badge-icon">💎</div>
+                <div class="badge-name">Diamond Referrer</div>
+                <div class="badge-sub">3 hires in a quarter — 1 away!</div>
+              </div>
+              <div class="badge-item" style="opacity:0.45">
+                <div class="badge-icon">🎯</div>
+                <div class="badge-name">Precision Pick</div>
+                <div class="badge-sub">3 consecutive shortlists</div>
+              </div>
+              <div class="badge-item" style="opacity:0.45">
+                <div class="badge-icon">👑</div>
+                <div class="badge-name">Top Referrer</div>
+                <div class="badge-sub">Reach #1 on leaderboard</div>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;background:var(--gk-orange-bg);border:1px solid var(--gk-orange-border);border-radius:var(--radius);padding:14px 16px">
+              <div style="font-size:12px;font-weight:700;color:var(--gk-orange2);margin-bottom:4px">💡 You're 1 hire away from Diamond badge</div>
+              <div style="font-size:11px;color:var(--text2);line-height:1.5">Refer a strong candidate for any open role now to unlock the ₹15,000 Q3 bonus and the Diamond Referrer badge.</div>
+              <button class="bonus-banner-btn" style="margin-top:10px;background:var(--gk-orange);color:white;border:none;border-radius:var(--radius-sm);padding:8px 18px;font-family:var(--font);font-size:12px;font-weight:700;cursor:pointer" onclick="nav('emp-roles',null)">View Open Roles →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD -->
+      <div class="panel" id="panel-emp-lb">
+        <div class="page-header">
+          <div class="page-title">Leaderboard</div>
+          <div class="page-sub">April 2025 · Top referrers across GoKwik — updated weekly</div>
+        </div>
+
+        <!-- Your rank banner -->
+        <div class="bonus-banner anim" style="margin-bottom:18px">
+          <div class="bonus-banner-icon">📊</div>
+          <div class="bonus-banner-text">
+            <div class="bonus-banner-title">You're ranked #4 this quarter</div>
+            <div class="bonus-banner-sub">2 successful hires · 2,400 pts · 57% shortlist rate. 1 more hire moves you to #2.</div>
+          </div>
+          <button class="bonus-banner-btn" onclick="nav('emp-roles',null)">Refer now →</button>
+        </div>
+
+        <div class="two-col anim d1">
+          <!-- LEFT: Leaderboard table -->
+          <div>
+            <div class="dash-section-title">All-time leaders · Q2 2025</div>
+            <div class="lb-card">
+              <div class="lb-row">
+                <div class="lb-rank rank-1">🥇</div>
+                <div class="lb-av" style="background:#FEF9C3;color:#D97706">AK</div>
+                <div class="lb-info"><div class="lb-name">Arjun Kumar</div><div class="lb-dept">Engineering · Bengaluru</div><div class="lb-bar-bg"><div class="lb-bar-fill" style="width:100%"></div></div></div>
+                <div class="lb-pts">4,100<br><span class="lb-hires">5 hires</span></div>
+              </div>
+              <div class="lb-row">
+                <div class="lb-rank rank-2">🥈</div>
+                <div class="lb-av" style="background:#F1F5F9;color:#475569">SP</div>
+                <div class="lb-info"><div class="lb-name">Smita Patil</div><div class="lb-dept">Sales · Mumbai</div><div class="lb-bar-bg"><div class="lb-bar-fill" style="width:80%"></div></div></div>
+                <div class="lb-pts">3,300<br><span class="lb-hires">4 hires</span></div>
+              </div>
+              <div class="lb-row">
+                <div class="lb-rank rank-3">🥉</div>
+                <div class="lb-av" style="background:#FEF3C7;color:#92400E">RK</div>
+                <div class="lb-info"><div class="lb-name">Rohit Kapoor</div><div class="lb-dept">Analytics · Delhi</div><div class="lb-bar-bg"><div class="lb-bar-fill" style="width:66%"></div></div></div>
+                <div class="lb-pts">2,700<br><span class="lb-hires">3 hires</span></div>
+              </div>
+              <div class="lb-row me">
+                <div class="lb-rank" style="color:var(--gk-orange)">#4</div>
+                <div class="lb-av" style="background:var(--gk-orange);color:white">PR</div>
+                <div class="lb-info">
+                  <div class="lb-name">Priya Rao <span style="font-size:10px;color:var(--gk-orange);font-weight:700">(You)</span></div>
+                  <div class="lb-dept">Product · Bengaluru</div>
+                  <div class="lb-bar-bg"><div class="lb-bar-fill" style="width:58%"></div></div>
+                </div>
+                <div class="lb-pts" style="color:var(--gk-orange)">2,400<br><span class="lb-hires">2 hires</span></div>
+              </div>
+              <div class="lb-row">
+                <div class="lb-rank" style="color:var(--text3)">#5</div>
+                <div class="lb-av" style="background:#F0FDF4;color:var(--green)">NM</div>
+                <div class="lb-info"><div class="lb-name">Nikhil Mehta</div><div class="lb-dept">Growth · Bengaluru</div><div class="lb-bar-bg"><div class="lb-bar-fill" style="width:48%"></div></div></div>
+                <div class="lb-pts">1,950<br><span class="lb-hires">2 hires</span></div>
+              </div>
+              <div class="lb-row">
+                <div class="lb-rank" style="color:var(--text3)">#6</div>
+                <div class="lb-av" style="background:#EFF6FF;color:#1D4ED8">DS</div>
+                <div class="lb-info"><div class="lb-name">Divya Shah</div><div class="lb-dept">Product · Delhi</div><div class="lb-bar-bg"><div class="lb-bar-fill" style="width:39%"></div></div></div>
+                <div class="lb-pts">1,600<br><span class="lb-hires">2 hires</span></div>
+              </div>
+              <div class="lb-row">
+                <div class="lb-rank" style="color:var(--text3)">#7</div>
+                <div class="lb-av" style="background:#F5F3FF;color:#7C3AED">VT</div>
+                <div class="lb-info"><div class="lb-name">Varun Tiwari</div><div class="lb-dept">Engineering · Bengaluru</div><div class="lb-bar-bg"><div class="lb-bar-fill" style="width:29%"></div></div></div>
+                <div class="lb-pts">1,200<br><span class="lb-hires">1 hire</span></div>
+              </div>
+              <div class="lb-row">
+                <div class="lb-rank" style="color:var(--text3)">#8</div>
+                <div class="lb-av" style="background:#FEF2F2;color:var(--red)">MB</div>
+                <div class="lb-info"><div class="lb-name">Meera Bose</div><div class="lb-dept">Design · Bengaluru</div><div class="lb-bar-bg"><div class="lb-bar-fill" style="width:20%"></div></div></div>
+                <div class="lb-pts">800<br><span class="lb-hires">1 hire</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Your stats + Quarter prizes -->
+          <div>
+            <div class="dash-section-title">Your stats vs average</div>
+            <div class="bonus-table" style="margin-bottom:18px">
+              <div class="bonus-row"><span class="bonus-label">Your shortlist rate</span><span class="bonus-val orange">57%</span></div>
+              <div class="bonus-row"><span class="bonus-label">Company average</span><span class="bonus-val">44%</span></div>
+              <div class="bonus-row"><span class="bonus-label">Your avg hire time</span><span class="bonus-val orange">18 days</span></div>
+              <div class="bonus-row"><span class="bonus-label">Company avg hire time</span><span class="bonus-val">27 days</span></div>
+              <div class="bonus-row"><span class="bonus-label">Your total referrals</span><span class="bonus-val">7</span></div>
+              <div class="bonus-row"><span class="bonus-label">This quarter</span><span class="bonus-val">3</span></div>
+            </div>
+
+            <div class="dash-section-title">Quarter prizes</div>
+            <div class="activity-list">
+              <div class="activity-item">
+                <div style="font-size:20px;flex-shrink:0">🥇</div>
+                <div class="act-text"><div class="act-title">#1 — ₹50,000 cash bonus</div><div class="act-time">Top referrer of Q2 2025</div></div>
+              </div>
+              <div class="activity-item">
+                <div style="font-size:20px;flex-shrink:0">🥈</div>
+                <div class="act-text"><div class="act-title">#2 — ₹25,000 cash bonus</div><div class="act-time">Runner-up of Q2 2025</div></div>
+              </div>
+              <div class="activity-item">
+                <div style="font-size:20px;flex-shrink:0">🥉</div>
+                <div class="act-text"><div class="act-title">#3 — ₹15,000 cash bonus</div><div class="act-time">3rd place of Q2 2025</div></div>
+              </div>
+              <div class="activity-item" style="background:var(--gk-orange-bg);border-left:3px solid var(--gk-orange)">
+                <div style="font-size:20px;flex-shrink:0">⭐</div>
+                <div class="act-text">
+                  <div class="act-title" style="color:var(--gk-orange)">1 more hire puts you at #2</div>
+                  <div class="act-time">Refer now to close the gap</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REFER SOMEONE -->
+      <div class="panel" id="panel-emp-submit">
+        <div class="page-header">
+          <div class="page-title">Refer Someone</div>
+          <div class="page-sub">Fill manually or upload a resume — AI will auto-fill for you</div>
+        </div>
+
+        <!-- ── DUAL MODE TOGGLE ── -->
+        <div style="display:flex;gap:10px;margin-bottom:20px;align-items:stretch">
+          <div id="mode-manual-btn" onclick="setFormMode('manual')"
+            style="flex:1;border:2px solid var(--gk-orange);border-radius:var(--radius);padding:14px 18px;cursor:pointer;background:var(--gk-orange-bg);transition:all .2s">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+              <span style="font-size:20px">✏️</span>
+              <span style="font-size:13px;font-weight:800;color:var(--text)">Fill manually</span>
+              <span class="pill p-orange" style="margin-left:auto">Active</span>
+            </div>
+            <div style="font-size:11px;color:var(--text2);line-height:1.5">Type in the candidate details yourself. All fields are editable.</div>
+          </div>
+          <div id="mode-ai-btn" onclick="setFormMode('ai')"
+            style="flex:1;border:2px solid var(--border2);border-radius:var(--radius);padding:14px 18px;cursor:pointer;background:var(--bg2);transition:all .2s">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+              <span style="font-size:20px">🤖</span>
+              <span style="font-size:13px;font-weight:800;color:var(--text)">AI parse resume</span>
+            </div>
+            <div style="font-size:11px;color:var(--text2);line-height:1.5">Upload a PDF/DOC — Claude reads it and fills every field instantly.</div>
+          </div>
+        </div>
+
+        <!-- ── AI UPLOAD ZONE (hidden in manual mode) ── -->
+        <div class="form-card anim" id="resume-card" style="display:none">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div class="form-card-title" style="margin-bottom:0">Upload Resume</div>
+            <span id="ai-parse-badge" style="display:none" class="pill p-orange">✦ AI parsing…</span>
+          </div>
+          <input type="file" id="resume-file-input" accept=".pdf,.doc,.docx" style="display:none" onchange="handleResumeUpload(this)">
+          <div class="upload-zone" id="resume-upload-zone"
+            onclick="document.getElementById('resume-file-input').click()"
+            ondragover="event.preventDefault();this.style.borderColor='var(--gk-orange)';this.style.background='var(--gk-orange-bg)'"
+            ondragleave="this.style.borderColor='';this.style.background=''"
+            ondrop="event.preventDefault();this.style.borderColor='';this.style.background='';handleResumeUpload(null,event.dataTransfer.files[0])">
+            <div class="upload-icon">🤖</div>
+            <div class="upload-text">Click to upload or drag &amp; drop</div>
+            <div class="upload-sub">PDF, DOC, DOCX · max 5 MB · Claude AI reads &amp; fills the form instantly</div>
+          </div>
+          <!-- File + progress row -->
+          <div id="resume-preview" style="display:none;background:var(--bg);border:1px solid var(--green-border);border-radius:var(--radius-sm);padding:12px 14px;margin-top:10px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:40px;height:40px;border-radius:8px;background:var(--red-bg);border:1px solid var(--red-border);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0" id="resume-file-icon">📄</div>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="resume-file-name">resume.pdf</div>
+                <div style="font-size:11px;color:var(--text3);margin-top:2px" id="resume-file-meta">PDF · 1.2 MB</div>
+                <div style="margin-top:7px;height:3px;background:var(--bg4);border-radius:2px;overflow:hidden">
+                  <div id="resume-progress-bar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--gk-orange),var(--amber));border-radius:2px;transition:width 0.05s linear"></div>
+                </div>
+                <div id="resume-parse-status" style="font-size:11px;color:var(--gk-orange);margin-top:5px;font-weight:600">✦ Reading resume with AI…</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+                <span id="resume-status-pill" class="pill p-amber">Parsing…</span>
+                <button onclick="removeResume()" style="font-size:10px;color:var(--text3);background:none;border:none;cursor:pointer;font-family:var(--font);font-weight:600;padding:0">✕ Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── CANDIDATE INFO ── always visible, labels adapt to mode -->
+        <div class="form-card anim" id="form-candidate-info">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <div class="form-card-title" style="margin-bottom:0">Candidate information</div>
+            <span id="ai-filled-badge-info" style="display:none" class="pill p-green" >✦ AI filled · edit freely</span>
+          </div>
+          <div class="form-grid">
+            <!-- Row 1 -->
+            <div class="form-group"><label class="form-label">FIRST NAME *</label><input class="form-input" id="f-fname" type="text" placeholder="First name"></div>
+            <div class="form-group"><label class="form-label">LAST NAME *</label><input class="form-input" id="f-lname" type="text" placeholder="Last name"></div>
+            <!-- Row 2 -->
+            <div class="form-group">
+              <label class="form-label">MOBILE</label>
+              <div style="display:flex;gap:6px">
+                <select class="form-select" style="width:82px" id="f-phone-code">
+                  <option>+91</option><option>+1</option><option>+44</option><option>+65</option><option>+971</option>
+                </select>
+                <input class="form-input" id="f-phone" type="text" placeholder="Mobile number" style="flex:1">
+              </div>
+            </div>
+            <div class="form-group"><label class="form-label">EMAIL</label><input class="form-input" id="f-email" type="email" placeholder="Ex: john@example.com"></div>
+            <!-- Row 3 -->
+            <div class="form-group"><label class="form-label">GENDER</label>
+              <select class="form-select" id="f-gender">
+                <option value="">Select gender</option>
+                <option>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">DATE OF BIRTH</label>
+              <input class="form-input" id="f-dob" type="date">
+            </div>
+            <!-- Row 4 -->
+            <div class="form-group"><label class="form-label">EXPERIENCE</label>
+              <div style="display:flex;gap:6px;align-items:center">
+                <input class="form-input" id="f-exp-years" type="number" min="0" placeholder="Ex: 3" style="flex:1">
+                <span style="font-size:12px;color:var(--text3);font-weight:600;flex-shrink:0">Yrs</span>
+                <select class="form-select" id="f-exp-months" style="width:72px">
+                  <option value="0">0</option><option>1</option><option>2</option><option>3</option>
+                  <option>4</option><option>5</option><option>6</option><option>7</option>
+                  <option>8</option><option>9</option><option>10</option><option>11</option>
+                </select>
+                <span style="font-size:12px;color:var(--text3);font-weight:600;flex-shrink:0">Mo</span>
+              </div>
+            </div>
+            <div class="form-group"><label class="form-label">LINKEDIN URL</label><input class="form-input" id="f-linkedin" type="text" placeholder="linkedin.com/in/rahulsharma"></div>
+            <!-- Row 5 — salary -->
+            <div class="form-group">
+              <label class="form-label">CURRENT SALARY</label>
+              <div style="display:flex;gap:6px">
+                <span style="display:flex;align-items:center;padding:0 10px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:11px;font-weight:700;color:var(--text2);white-space:nowrap">INR</span>
+                <input class="form-input" id="f-current-ctc" type="number" placeholder="Eg: 1,200,000" style="flex:1">
+                <select class="form-select" style="width:90px" id="f-ctc-period"><option>Annual</option><option>Monthly</option></select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">EXPECTED SALARY</label>
+              <div style="display:flex;gap:6px">
+                <span style="display:flex;align-items:center;padding:0 10px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:11px;font-weight:700;color:var(--text2);white-space:nowrap">INR</span>
+                <input class="form-input" id="f-expected-ctc" type="number" placeholder="Eg: 1,500,000" style="flex:1">
+                <select class="form-select" style="width:90px"><option>Annual</option><option>Monthly</option></select>
+              </div>
+            </div>
+            <!-- Row 6 -->
+            <div class="form-group"><label class="form-label">AVAILABLE TO JOIN (DAYS)</label><input class="form-input" id="f-notice-days" type="number" placeholder="Ex: 60"></div>
+            <div class="form-group"><label class="form-label">CURRENT LOCATION</label>
+              <select class="form-select" id="f-location">
+                <option value="">Select city</option>
+                <option>Bengaluru</option><option>Delhi / NCR</option><option>Mumbai</option>
+                <option>Hyderabad</option><option>Pune</option><option>Chennai</option>
+                <option>Kolkata</option><option>Remote / Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── ROLE & CONTEXT ── -->
+        <div class="form-card anim d1" id="form-role">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <div class="form-card-title" style="margin-bottom:0">Role &amp; context</div>
+            <span id="ai-filled-badge-role" style="display:none" class="pill p-green">✦ AI filled · edit freely</span>
+          </div>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">ROLE APPLYING FOR *</label>
+              <select class="form-select" id="f-role">
+                <option value="">Select a role</option>
+                <option>Sr. Backend Engineer</option><option>Product Manager — RTO</option>
+                <option>Data Analyst</option><option>SDE II — Frontend</option>
+                <option>DevOps Engineer</option><option>ML Engineer</option>
+                <option>UX Designer</option><option>Enterprise Sales Manager</option>
+                <option>Customer Success Manager</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">STAGE</label>
+              <select class="form-select" id="f-stage">
+                <option>Sourced</option><option>Applied</option><option>Screening</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">AI SUMMARY <span id="ai-summary-badge" style="display:none;color:var(--gk-orange);font-weight:700">✦ generated</span></label>
+              <textarea class="form-textarea" id="f-summary" placeholder="Claude will generate a summary after parsing the resume. Or write your own…" style="min-height:80px"></textarea>
+            </div>
+            <div class="form-group full"><label class="form-label">YOUR NOTES</label>
+              <textarea class="form-textarea" id="f-notes" placeholder="Why are you recommending this person? How do you know them? Any context for the recruiter…" style="min-height:70px"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SKILLS (shown after AI parse) ── -->
+        <div class="form-card anim d2" id="form-skills" style="display:none">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <div class="form-card-title" style="margin-bottom:0">Skills extracted from resume</div>
+            <span class="pill p-orange">✦ AI detected</span>
+          </div>
+          <div id="skills-chips" style="display:flex;flex-wrap:wrap;gap:7px"></div>
+        </div>
+
+        <!-- ── RESUME ATTACHMENT (manual mode shows this below) ── -->
+        <div class="form-card anim d2" id="resume-attach-manual">
+          <div class="form-card-title">Attach Resume <span style="font-size:11px;color:var(--text3);font-weight:400">(optional)</span></div>
+          <input type="file" id="resume-file-input-manual" accept=".pdf,.doc,.docx" style="display:none" onchange="handleManualAttach(this)">
+          <div class="upload-zone" id="manual-upload-zone"
+            onclick="document.getElementById('resume-file-input-manual').click()"
+            ondragover="event.preventDefault();this.style.borderColor='var(--gk-orange)';this.style.background='var(--gk-orange-bg)'"
+            ondragleave="this.style.borderColor='';this.style.background=''"
+            ondrop="event.preventDefault();this.style.borderColor='';this.style.background='';handleManualAttach(null,event.dataTransfer.files[0])">
+            <div class="upload-icon">📎</div>
+            <div class="upload-text">Click to attach resume</div>
+            <div class="upload-sub">PDF, DOC, DOCX — max 5 MB</div>
+          </div>
+          <div id="manual-attach-preview" style="display:none;background:var(--bg);border:1px solid var(--green-border);border-radius:var(--radius-sm);padding:10px 14px;margin-top:8px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:18px" id="manual-attach-icon">📕</span>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="manual-attach-name">resume.pdf</div>
+                <div style="font-size:11px;color:var(--text3)" id="manual-attach-meta">PDF · 1.2 MB</div>
+              </div>
+              <span class="pill p-green">✓ Attached</span>
+              <button onclick="removeManualAttach()" style="font-size:10px;color:var(--text3);background:none;border:none;cursor:pointer;font-family:var(--font);font-weight:600">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SLACK + SUBMIT ── -->
+        <div style="display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;margin-bottom:14px">
+          <span style="font-size:20px">💬</span>
+          <div style="flex:1">
+            <div style="font-size:12px;font-weight:700;color:var(--text)">You'll get Slack updates at every stage</div>
+            <div style="font-size:11px;color:var(--text2);margin-top:2px">Submission confirmed → Shortlisted → Interview → Offer → Hired. All in your <span style="color:var(--gk-orange2);font-weight:600">#referrals</span> channel.</div>
+          </div>
+          <span class="pill p-green">Active</span>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn-submit" style="flex:1" onclick="submitReferral()">Add Candidate →</button>
+          <button onclick="resetReferForm()" style="padding:12px 20px;font-size:13px;font-weight:700;background:var(--bg2);color:var(--text2);border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;font-family:var(--font)">Cancel</button>
+        </div>
+
+      </div>
+
+      <!-- OPEN ROLES -->
+      <div class="panel" id="panel-emp-roles">
+        <div class="page-header"><div class="page-title">Refer &amp; Apply</div><div class="page-sub">9 open roles · Earn a bonus for every successful referral hire at GoKwik</div></div>
+        <div class="roles-search-bar anim" id="roles-filter-bar">
+          <div class="rsb-fp-wrap">
+            <button class="rsb-filter-btn" id="btn-loc" onclick="openPop('pop-loc',this)"><span class="rsb-icon">📍</span><span class="rsb-btn-label" id="lbl-loc">Location</span><span class="rsb-arrow">▾</span></button>
+            
+          </div>
+          <div class="rsb-divider"></div>
+          <div class="rsb-fp-wrap">
+            <button class="rsb-filter-btn" id="btn-dept" onclick="openPop('pop-dept',this)"><span class="rsb-icon">🏢</span><span class="rsb-btn-label" id="lbl-dept">Department</span><span class="rsb-arrow">▾</span></button>
+            
+          </div>
+          <div class="rsb-divider"></div>
+          <div class="rsb-fp-wrap">
+            <button class="rsb-filter-btn" id="btn-job" onclick="openPop('pop-job',this)"><span class="rsb-icon">💼</span><span class="rsb-btn-label" id="lbl-job">Job Opportunity</span><span class="rsb-arrow">▾</span></button>
+            
+          </div>
+          <div class="rsb-divider"></div>
+          <div class="rsb-field rsb-search-field" style="flex:1">
+            <span class="rsb-icon">🔍</span>
+            <input id="filter-search" type="text" class="rsb-input" placeholder="Search by role, skill, team…" oninput="filterRoles()">
+          </div>
+          <button class="rsb-clear" onclick="clearRoleFilters()">Clear all</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3)">Job Openings &nbsp;·&nbsp; <span id="roles-count-num">9</span> results</div>
+          <div style="display:flex;gap:6px"><button class="rsb-view-btn active" id="view-list-btn" onclick="setRoleView('list')">☰ List</button><button class="rsb-view-btn" id="view-grid-btn" onclick="setRoleView('grid')">⊞ Grid</button></div>
+        </div>
+        <div id="roles-list-view"><div id="roles-list-container"></div><div id="roles-empty" style="display:none" class="empty-state"><div style="font-size:32px;margin-bottom:10px">🔍</div><div style="font-size:14px;font-weight:700;color:var(--text2)">No roles match your filters</div></div></div>
+        <div id="roles-grid-view" style="display:none"><div id="roles-grid-container" class="roles-grid"></div></div>
+      </div>
+
+      <!-- SLACK BOT -->
+      <div class="panel" id="panel-emp-slack">
+        <div class="page-header"><div class="page-title">Slack Notifications</div><div class="page-sub">GoKwik Referral Bot keeps you updated at every stage — in your Slack workspace</div></div>
+
+        <!-- Connection status card -->
+        <div class="slack-card anim">
+          <div class="slack-hd">
+            <div class="slack-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14.5 10C13.67 10 13 9.33 13 8.5V3.5C13 2.67 13.67 2 14.5 2C15.33 2 16 2.67 16 3.5V8.5C16 9.33 15.33 10 14.5 10Z" fill="#E01E5A"/>
+                <path d="M20.5 10H19V8.5C19 7.67 19.67 7 20.5 7C21.33 7 22 7.67 22 8.5C22 9.33 21.33 10 20.5 10Z" fill="#E01E5A"/>
+                <path d="M9.5 14C10.33 14 11 14.67 11 15.5V20.5C11 21.33 10.33 22 9.5 22C8.67 22 8 21.33 8 20.5V15.5C8 14.67 8.67 14 9.5 14Z" fill="#36C5F0"/>
+                <path d="M3.5 14H5V15.5C5 16.33 4.33 17 3.5 17C2.67 17 2 16.33 2 15.5C2 14.67 2.67 14 3.5 14Z" fill="#36C5F0"/>
+                <path d="M14 9.5C14 10.33 14.67 11 15.5 11H20.5C21.33 11 22 10.33 22 9.5C22 8.67 21.33 8 20.5 8H15.5C14.67 8 14 8.67 14 9.5Z" fill="#2EB67D"/>
+                <path d="M14 3.5V5H15.5C16.33 5 17 4.33 17 3.5C17 2.67 16.33 2 15.5 2C14.67 2 14 2.67 14 3.5Z" fill="#2EB67D"/>
+                <path d="M10 14.5C10 13.67 9.33 13 8.5 13H3.5C2.67 13 2 13.67 2 14.5C2 15.33 2.67 16 3.5 16H8.5C9.33 16 10 15.33 10 14.5Z" fill="#ECB22E"/>
+                <path d="M10 20.5V19H8.5C7.67 19 7 19.67 7 20.5C7 21.33 7.67 22 8.5 22C9.33 22 10 21.33 10 20.5Z" fill="#ECB22E"/>
+              </svg>
+            </div>
+            <div style="flex:1">
+              <div class="slack-title">GoKwik Referral Bot</div>
+              <div class="slack-sub">Connected · #referrals-priya · GoKwik Workspace</div>
+            </div>
+            <span class="pill p-green">● Connected</span>
+          </div>
+          <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:12px;border:1px solid var(--border)">
+            <div style="font-size:11px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px">Bot sends updates to</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <div style="font-size:13px;font-weight:700;color:var(--text)">#referrals-priya-rao</div>
+              <span class="pill p-blue">Direct channel</span>
+            </div>
+            <div style="font-size:11px;color:var(--text3);margin-top:4px">All your referral updates land here privately. Only you can see this channel.</div>
+          </div>
+          <!-- Notification toggles -->
+          <div class="slack-toggle-row"><div><div class="slack-toggle-label">📤 Referral submitted</div><div class="slack-toggle-sub">Instant confirmation when your referral reaches TA</div></div><div class="toggle-switch on" onclick="toggleSlack(this)"><div class="toggle-knob"></div></div></div>
+          <div class="slack-toggle-row"><div><div class="slack-toggle-label">✅ Profile shortlisted</div><div class="slack-toggle-sub">When TA accepts the candidate profile</div></div><div class="toggle-switch on" onclick="toggleSlack(this)"><div class="toggle-knob"></div></div></div>
+          <div class="slack-toggle-row"><div><div class="slack-toggle-label">📅 Interview scheduled</div><div class="slack-toggle-sub">Date, time and round details when interview is set</div></div><div class="toggle-switch on" onclick="toggleSlack(this)"><div class="toggle-knob"></div></div></div>
+          <div class="slack-toggle-row"><div><div class="slack-toggle-label">🔄 Stage moved</div><div class="slack-toggle-sub">Every pipeline stage change — Screening → Interview → Offer</div></div><div class="toggle-switch on" onclick="toggleSlack(this)"><div class="toggle-knob"></div></div></div>
+          <div class="slack-toggle-row"><div><div class="slack-toggle-label">🎉 Hired!</div><div class="slack-toggle-sub">When your candidate is confirmed hired</div></div><div class="toggle-switch on" onclick="toggleSlack(this)"><div class="toggle-knob"></div></div></div>
+          <div class="slack-toggle-row"><div><div class="slack-toggle-label">❌ Rejected</div><div class="slack-toggle-sub">When a candidate doesn't make it through</div></div><div class="toggle-switch on" onclick="toggleSlack(this)"><div class="toggle-knob"></div></div></div>
+          <div class="slack-toggle-row"><div><div class="slack-toggle-label">💰 Bonus processing</div><div class="slack-toggle-sub">When your referral bonus is initiated or credited</div></div><div class="toggle-switch on" onclick="toggleSlack(this)"><div class="toggle-knob"></div></div></div>
+          <div class="slack-toggle-row"><div><div class="slack-toggle-label">📊 Weekly digest</div><div class="slack-toggle-sub">Every Monday — pipeline summary + leaderboard rank</div></div><div class="toggle-switch" onclick="toggleSlack(this)"><div class="toggle-knob"></div></div></div>
+        </div>
+
+        <!-- Live Slack bot preview -->
+        <div class="slack-card anim d1">
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">Bot message preview</div>
+          <div style="font-size:11px;color:var(--text3);margin-bottom:14px">This is how notifications appear in your Slack DM</div>
+
+          <!-- Slack message mockup 1 -->
+          <div class="slack-msg-bubble">
+            <div class="slack-msg-header">
+              <div class="slack-bot-av">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M14.5 10C13.67 10 13 9.33 13 8.5V3.5C13 2.67 13.67 2 14.5 2C15.33 2 16 2.67 16 3.5V8.5C16 9.33 15.33 10 14.5 10Z" fill="#E01E5A"/><path d="M20.5 10H19V8.5C19 7.67 19.67 7 20.5 7C21.33 7 22 7.67 22 8.5C22 9.33 21.33 10 20.5 10Z" fill="#E01E5A"/><path d="M9.5 14C10.33 14 11 14.67 11 15.5V20.5C11 21.33 10.33 22 9.5 22C8.67 22 8 21.33 8 20.5V15.5C8 14.67 8.67 14 9.5 14Z" fill="#36C5F0"/><path d="M3.5 14H5V15.5C5 16.33 4.33 17 3.5 17C2.67 17 2 16.33 2 15.5C2 14.67 2.67 14 3.5 14Z" fill="#36C5F0"/><path d="M14 9.5C14 10.33 14.67 11 15.5 11H20.5C21.33 11 22 10.33 22 9.5C22 8.67 21.33 8 20.5 8H15.5C14.67 8 14 8.67 14 9.5Z" fill="#2EB67D"/><path d="M10 14.5C10 13.67 9.33 13 8.5 13H3.5C2.67 13 2 13.67 2 14.5C2 15.33 2.67 16 3.5 16H8.5C9.33 16 10 15.33 10 14.5Z" fill="#ECB22E"/></svg>
+              </div>
+              <span class="slack-bot-name">GoKwik Referral Bot</span>
+              <span class="slack-msg-time">Today 9:42 AM</span>
+            </div>
+            <div class="slack-msg-body">
+              <div class="slack-msg-bar" style="background:var(--green)"></div>
+              <div class="slack-msg-content">
+                <div class="slack-msg-title">🎉 Referral submitted successfully!</div>
+                <div class="slack-msg-line"><span class="slack-msg-key">Candidate</span><span class="slack-msg-val">Riya Sharma</span></div>
+                <div class="slack-msg-line"><span class="slack-msg-key">Role</span><span class="slack-msg-val">Sr. Backend Engineer</span></div>
+                <div class="slack-msg-line"><span class="slack-msg-key">Status</span><span class="slack-msg-val" style="color:var(--green)">✅ Received by TA team</span></div>
+                <div class="slack-msg-line"><span class="slack-msg-key">Next step</span><span class="slack-msg-val">TA will review in 1–2 business days</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slack message mockup 2 -->
+          <div class="slack-msg-bubble" style="margin-top:10px">
+            <div class="slack-msg-header">
+              <div class="slack-bot-av"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M14.5 10C13.67 10 13 9.33 13 8.5V3.5C13 2.67 13.67 2 14.5 2C15.33 2 16 2.67 16 3.5V8.5C16 9.33 15.33 10 14.5 10Z" fill="#E01E5A"/><path d="M20.5 10H19V8.5C19 7.67 19.67 7 20.5 7C21.33 7 22 7.67 22 8.5C22 9.33 21.33 10 20.5 10Z" fill="#E01E5A"/><path d="M9.5 14C10.33 14 11 14.67 11 15.5V20.5C11 21.33 10.33 22 9.5 22C8.67 22 8 21.33 8 20.5V15.5C8 14.67 8.67 14 9.5 14Z" fill="#36C5F0"/><path d="M3.5 14H5V15.5C5 16.33 4.33 17 3.5 17C2.67 17 2 16.33 2 15.5C2 14.67 2.67 14 3.5 14Z" fill="#36C5F0"/><path d="M14 9.5C14 10.33 14.67 11 15.5 11H20.5C21.33 11 22 10.33 22 9.5C22 8.67 21.33 8 20.5 8H15.5C14.67 8 14 8.67 14 9.5Z" fill="#2EB67D"/><path d="M10 14.5C10 13.67 9.33 13 8.5 13H3.5C2.67 13 2 13.67 2 14.5C2 15.33 2.67 16 3.5 16H8.5C9.33 16 10 15.33 10 14.5Z" fill="#ECB22E"/></svg></div>
+              <span class="slack-bot-name">GoKwik Referral Bot</span>
+              <span class="slack-msg-time">Apr 18 · 2:15 PM</span>
+            </div>
+            <div class="slack-msg-body">
+              <div class="slack-msg-bar" style="background:var(--amber)"></div>
+              <div class="slack-msg-content">
+                <div class="slack-msg-title">📅 Interview scheduled for your referral</div>
+                <div class="slack-msg-line"><span class="slack-msg-key">Candidate</span><span class="slack-msg-val">Riya Sharma</span></div>
+                <div class="slack-msg-line"><span class="slack-msg-key">Round</span><span class="slack-msg-val">Round 2 — System Design</span></div>
+                <div class="slack-msg-line"><span class="slack-msg-key">Date & Time</span><span class="slack-msg-val">Apr 28 · 2:00 PM IST</span></div>
+                <div class="slack-msg-line"><span class="slack-msg-key">Interviewer</span><span class="slack-msg-val">Rahul Verma (Eng Manager)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slack message mockup 3 — hired -->
+          <div class="slack-msg-bubble" style="margin-top:10px">
+            <div class="slack-msg-header">
+              <div class="slack-bot-av"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M14.5 10C13.67 10 13 9.33 13 8.5V3.5C13 2.67 13.67 2 14.5 2C15.33 2 16 2.67 16 3.5V8.5C16 9.33 15.33 10 14.5 10Z" fill="#E01E5A"/><path d="M20.5 10H19V8.5C19 7.67 19.67 7 20.5 7C21.33 7 22 7.67 22 8.5C22 9.33 21.33 10 20.5 10Z" fill="#E01E5A"/><path d="M9.5 14C10.33 14 11 14.67 11 15.5V20.5C11 21.33 10.33 22 9.5 22C8.67 22 8 21.33 8 20.5V15.5C8 14.67 8.67 14 9.5 14Z" fill="#36C5F0"/><path d="M3.5 14H5V15.5C5 16.33 4.33 17 3.5 17C2.67 17 2 16.33 2 15.5C2 14.67 2.67 14 3.5 14Z" fill="#36C5F0"/><path d="M14 9.5C14 10.33 14.67 11 15.5 11H20.5C21.33 11 22 10.33 22 9.5C22 8.67 21.33 8 20.5 8H15.5C14.67 8 14 8.67 14 9.5Z" fill="#2EB67D"/><path d="M10 14.5C10 13.67 9.33 13 8.5 13H3.5C2.67 13 2 13.67 2 14.5C2 15.33 2.67 16 3.5 16H8.5C9.33 16 10 15.33 10 14.5Z" fill="#ECB22E"/></svg></div>
+              <span class="slack-bot-name">GoKwik Referral Bot</span>
+              <span class="slack-msg-time">Jan 28 · 5:00 PM</span>
+            </div>
+            <div class="slack-msg-body">
+              <div class="slack-msg-bar" style="background:var(--gk-orange)"></div>
+              <div class="slack-msg-content">
+                <div class="slack-msg-title">🎉 Your referral was hired!</div>
+                <div class="slack-msg-line"><span class="slack-msg-key">Candidate</span><span class="slack-msg-val">Sunita Roy</span></div>
+                <div class="slack-msg-line"><span class="slack-msg-key">Role</span><span class="slack-msg-val">SDE II — Frontend</span></div>
+                <div class="slack-msg-line"><span class="slack-msg-key">Joining date</span><span class="slack-msg-val">Jan 28, 2025</span></div>
+                <div class="slack-msg-line"><span class="slack-msg-key">Your bonus</span><span class="slack-msg-val" style="color:var(--gk-orange2);font-weight:700">₹20,000 — processing in 7 days</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Interactive Slack bot simulator -->
+        <div class="slack-card anim d2">
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">Try the Slack Bot</div>
+          <div style="font-size:11px;color:var(--text3);margin-bottom:14px">Simulate a bot command</div>
+          <div style="display:flex;gap:8px;margin-bottom:12px">
+            <div style="flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;font-size:13px;color:var(--text3)">
+              <span style="color:var(--gk-orange2);font-weight:700">/referral</span> &nbsp;status
+            </div>
+            <button onclick="slackSimulate()" style="padding:9px 16px;background:var(--gk-orange);border:none;border-radius:var(--radius-sm);color:white;font-family:var(--font);font-size:12px;font-weight:700;cursor:pointer">Send</button>
+          </div>
+          <div id="slack-sim-response" style="display:none" class="slack-msg-bubble">
+            <div class="slack-msg-header">
+              <div class="slack-bot-av"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M14.5 10C13.67 10 13 9.33 13 8.5V3.5C13 2.67 13.67 2 14.5 2C15.33 2 16 2.67 16 3.5V8.5C16 9.33 15.33 10 14.5 10Z" fill="#E01E5A"/><path d="M9.5 14C10.33 14 11 14.67 11 15.5V20.5C11 21.33 10.33 22 9.5 22C8.67 22 8 21.33 8 20.5V15.5C8 14.67 8.67 14 9.5 14Z" fill="#36C5F0"/><path d="M14 9.5C14 10.33 14.67 11 15.5 11H20.5C21.33 11 22 10.33 22 9.5C22 8.67 21.33 8 20.5 8H15.5C14.67 8 14 8.67 14 9.5Z" fill="#2EB67D"/><path d="M10 14.5C10 13.67 9.33 13 8.5 13H3.5C2.67 13 2 13.67 2 14.5C2 15.33 2.67 16 3.5 16H8.5C9.33 16 10 15.33 10 14.5Z" fill="#ECB22E"/></svg></div>
+              <span class="slack-bot-name">GoKwik Referral Bot</span>
+              <span class="slack-msg-time">Just now</span>
+            </div>
+            <div class="slack-msg-body">
+              <div class="slack-msg-bar" style="background:var(--navy2,#1a1a1a);border-left:3px solid var(--gk-orange)"></div>
+              <div class="slack-msg-content">
+                <div class="slack-msg-title">📊 Your referral pipeline — Priya Rao</div>
+                <div class="slack-msg-line"><span class="slack-msg-key">Total referred</span><span class="slack-msg-val">7 candidates</span></div>
+                <div class="slack-msg-line"><span class="slack-msg-key">Active in pipeline</span><span class="slack-msg-val">3 candidates</span></div>
+                <div class="slack-msg-line"><span class="slack-msg-key">Hired</span><span class="slack-msg-val" style="color:var(--green)">2 ✓</span></div>
+                <div class="slack-msg-line"><span class="slack-msg-key">Pending bonus</span><span class="slack-msg-val" style="color:var(--gk-orange2)">₹20,000</span></div>
+                <div class="slack-msg-line"><span class="slack-msg-key">Your rank</span><span class="slack-msg-val">#2 this quarter 🏅</span></div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:10px">
+            <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px">Other bot commands</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <code onclick="toast('/referral list — shows all your referrals','green')" style="font-size:11px;padding:4px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:5px;color:var(--gk-orange2);cursor:pointer">/referral list</code>
+              <code onclick="toast('/referral status [name] — status of a specific candidate','green')" style="font-size:11px;padding:4px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:5px;color:var(--gk-orange2);cursor:pointer">/referral status</code>
+              <code onclick="toast('/referral new — opens referral form','green')" style="font-size:11px;padding:4px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:5px;color:var(--gk-orange2);cursor:pointer">/referral new</code>
+              <code onclick="toast('/referral leaderboard — shows current rankings','green')" style="font-size:11px;padding:4px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:5px;color:var(--gk-orange2);cursor:pointer">/referral leaderboard</code>
+              <code onclick="toast('/referral bonus — check your bonus status','green')" style="font-size:11px;padding:4px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:5px;color:var(--gk-orange2);cursor:pointer">/referral bonus</code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════ RECRUITER PANELS ════ -->
+
+      <!-- RECRUITER DASHBOARD -->
+      <div class="panel" id="panel-rec-dash">
+        <div class="page-header"><div class="page-title">Recruiter Dashboard</div><div class="page-sub">Referral pipeline overview — April 2025</div></div>
+        <div class="stat-row anim">
+          <div class="stat-card"><div class="stat-label">Total Referrals</div><div class="stat-value">24</div><div class="stat-sub"><span class="trend-up">↑ 6 this week</span></div></div>
+          <div class="stat-card"><div class="stat-label">In Interview</div><div class="stat-value">8</div><div class="stat-sub"><span class="trend-info">3 rounds scheduled</span></div></div>
+          <div class="stat-card"><div class="stat-label">Hired (Q2)</div><div class="stat-value">4</div><div class="stat-sub"><span class="trend-orange">17% conversion</span></div></div>
+        </div>
+        <div class="dash-grid">
+          <div>
+            <div class="dash-section-title">Recent Referrals</div>
+            <div class="ref-card anim d1" onclick="openRecDrawer('riya')"><div class="ref-av" style="background:#EEF2FF;color:var(--navy)">RS</div><div class="ref-info"><div class="ref-name">Riya Sharma <span class="k-score ks-high" style="float:right">AI 94%</span></div><div class="ref-role">Sr. Backend Engineer · by Priya Rao</div><div class="pip-track"><div class="pip-seg done"></div><div class="pip-seg done"></div><div class="pip-seg active"></div><div class="pip-seg"></div><div class="pip-seg"></div></div></div><div class="ref-right"><span class="pill p-amber">Interview</span></div></div>
+            <div class="ref-card anim d2" onclick="openRecDrawer('dev')"><div class="ref-av" style="background:#EFF6FF;color:var(--blue)">DA</div><div class="ref-info"><div class="ref-name">Dev Anand <span class="k-score ks-high" style="float:right">AI 91%</span></div><div class="ref-role">SDE II · by Arjun Kumar</div><div class="pip-track"><div class="pip-seg done"></div><div class="pip-seg"></div><div class="pip-seg"></div><div class="pip-seg"></div><div class="pip-seg"></div></div></div><div class="ref-right"><span class="pill p-blue">Applied</span></div></div>
+            <div class="ref-card anim d3" onclick="openRecDrawer('karan')"><div class="ref-av" style="background:#FFF7ED;color:var(--gk-orange)">KG</div><div class="ref-info"><div class="ref-name">Karan Gupta <span class="k-score ks-med" style="float:right">AI 78%</span></div><div class="ref-role">Data Analyst · by Priya Rao</div><div class="pip-track"><div class="pip-seg done"></div><div class="pip-seg active"></div><div class="pip-seg"></div><div class="pip-seg"></div><div class="pip-seg"></div></div></div><div class="ref-right"><span class="pill p-blue">Screening</span></div></div>
+          </div>
+          <div>
+            <div class="dash-section-title">Pipeline Funnel</div>
+            <div class="chart-card anim d1">
+              <div class="funnel-row"><div class="funnel-label">Applied</div><div class="funnel-track"><div class="funnel-fill" style="width:100%;background:var(--navy)">24</div></div></div>
+              <div class="funnel-row"><div class="funnel-label">Screening</div><div class="funnel-track"><div class="funnel-fill" style="width:70%;background:#1e40af">17</div></div></div>
+              <div class="funnel-row"><div class="funnel-label">Interview</div><div class="funnel-track"><div class="funnel-fill" style="width:50%;background:#2563eb">12</div></div></div>
+              <div class="funnel-row"><div class="funnel-label">Offer</div><div class="funnel-track"><div class="funnel-fill" style="width:25%;background:var(--gk-orange)">6</div></div></div>
+              <div class="funnel-row"><div class="funnel-label">Hired</div><div class="funnel-track"><div class="funnel-fill" style="width:17%;background:var(--green)">4</div></div></div>
+            </div>
+            <div class="dash-section-title" style="margin-top:14px">Quick Stats</div>
+            <div class="bonus-table anim d2">
+              <div class="bonus-row"><span class="bonus-label">Avg. time to hire</span><span class="bonus-val orange">28 days</span></div>
+              <div class="bonus-row"><span class="bonus-label">vs non-referral</span><span class="bonus-val" style="color:var(--green)">38% faster</span></div>
+              <div class="bonus-row"><span class="bonus-label">Conversion rate</span><span class="bonus-val">17%</span></div>
+              <div class="bonus-row"><span class="bonus-label">vs industry avg</span><span class="bonus-val" style="color:var(--green)">5.7× above</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KANBAN -->
+      <div class="panel" id="panel-rec-pipeline">
+        <div class="page-header"><div class="page-title">Referral Pipeline</div><div class="page-sub">Kanban view · 24 candidates across all stages</div></div>
+        <div class="filters-bar">
+          <input class="search-box" type="text" placeholder="Search candidates…">
+          <select class="filter-select-sm"><option>All roles</option><option>Backend</option><option>PM</option><option>Data</option></select>
+          <select class="filter-select-sm"><option>All referrers</option><option>Priya Rao</option><option>Arjun Kumar</option></select>
+          <select class="filter-select-sm"><option>All AI scores</option><option>High 80%+</option><option>Medium</option></select>
+        </div>
+        <div class="kanban">
+          <div class="k-col"><div class="k-col-hd"><span class="k-col-title">Applied</span><span class="k-count" style="background:var(--blue-bg);color:var(--blue)">5</span></div>
+            <div class="k-card" onclick="openRecDrawer('karan')"><span class="k-score ks-med">78%</span><div class="k-name">Karan Gupta</div><div class="k-role">Data Analyst</div><div class="k-refby">by Priya Rao</div><div class="k-btns"><button class="k-btn kbg" onclick="event.stopPropagation();toast('Karan moved to Screening','green')">Accept</button><button class="k-btn kbr" onclick="event.stopPropagation();toast('Rejected','red')">Reject</button></div></div>
+            <div class="k-card" onclick="openRecDrawer('dev')"><span class="k-score ks-high">91%</span><div class="k-name">Dev Anand</div><div class="k-role">SDE II</div><div class="k-refby">by Arjun Kumar</div><div class="k-btns"><button class="k-btn kbg" onclick="event.stopPropagation();toast('Dev moved to Screening','green')">Accept</button><button class="k-btn kbr" onclick="event.stopPropagation();toast('Rejected','red')">Reject</button></div></div>
+            <div class="k-card"><span class="k-score ks-low">52%</span><div class="k-name">Tara Singh</div><div class="k-role">PM</div><div class="k-refby">by Sanjay V.</div><div class="k-btns"><button class="k-btn kbg" onclick="toast('Moved','green')">Accept</button><button class="k-btn kbr" onclick="toast('Rejected','red')">Reject</button></div></div>
+          </div>
+          <div class="k-col"><div class="k-col-hd"><span class="k-col-title">Screening</span><span class="k-count" style="background:var(--gk-orange-bg);color:var(--gk-orange)">4</span></div>
+            <div class="k-card"><span class="k-score ks-high">88%</span><div class="k-name">Rohini Das</div><div class="k-role">Backend Eng</div><div class="k-refby">by Meera Jain</div><div class="k-btns"><button class="k-btn kbn" onclick="toast('Rohini → Interview','green')">Move ↑</button></div></div>
+            <div class="k-card"><span class="k-score ks-med">74%</span><div class="k-name">Vikram Nair</div><div class="k-role">Data Analyst</div><div class="k-refby">by Priya Rao</div><div class="k-btns"><button class="k-btn kbn" onclick="toast('Vikram → Interview','green')">Move ↑</button></div></div>
+          </div>
+          <div class="k-col"><div class="k-col-hd"><span class="k-col-title">Interview</span><span class="k-count" style="background:var(--amber-bg);color:var(--amber)">8</span></div>
+            <div class="k-card" onclick="openRecDrawer('riya')"><span class="k-score ks-high">94%</span><div class="k-name">Riya Sharma</div><div class="k-role">Backend Eng</div><div class="k-refby">by Priya Rao</div><div class="k-btns"><button class="k-btn kbn" onclick="event.stopPropagation();toast('Riya → Offer','green')">Move ↑</button></div></div>
+            <div class="k-card"><span class="k-score ks-med">81%</span><div class="k-name">Sunil Bose</div><div class="k-role">PM</div><div class="k-refby">by Arjun Kumar</div><div class="k-btns"><button class="k-btn kbn" onclick="toast('Sunil → Offer','green')">Move ↑</button></div></div>
+            <div class="k-card"><span class="k-score ks-med">76%</span><div class="k-name">Anjali Tiwari</div><div class="k-role">SDE II</div><div class="k-refby">by Rohit K.</div><div class="k-btns"><button class="k-btn kbn" onclick="toast('Anjali → Offer','green')">Move ↑</button></div></div>
+          </div>
+          <div class="k-col"><div class="k-col-hd"><span class="k-col-title">Offer</span><span class="k-count" style="background:var(--teal-bg);color:var(--teal)">3</span></div>
+            <div class="k-card"><span class="k-score ks-high">96%</span><div class="k-name">Neha Sinha</div><div class="k-role">PM</div><div class="k-refby">by Priya Rao</div><div class="k-btns"><button class="k-btn kbg" onclick="toast('Neha → Hired! 🎉','green')">Mark Hired</button></div></div>
+            <div class="k-card"><span class="k-score ks-high">89%</span><div class="k-name">Pradeep Lal</div><div class="k-role">Backend</div><div class="k-refby">by Arjun K.</div><div class="k-btns"><button class="k-btn kbg" onclick="toast('Pradeep → Hired! 🎉','green')">Mark Hired</button></div></div>
+          </div>
+          <div class="k-col"><div class="k-col-hd"><span class="k-col-title">Hired</span><span class="k-count" style="background:var(--green-bg);color:var(--green)">4</span></div>
+            <div class="k-card"><div class="k-name">Sunita Roy</div><div class="k-role">SDE II</div><div class="k-refby">by Priya Rao</div><div style="margin-top:5px;font-size:10px;color:var(--green);font-weight:600">Joined Jan 28</div></div>
+            <div class="k-card"><div class="k-name">Mohit Rao</div><div class="k-role">Data Analyst</div><div class="k-refby">by Arjun Kumar</div><div style="margin-top:5px;font-size:10px;color:var(--green);font-weight:600">Joined Feb 15</div></div>
+            <div class="k-card"><div class="k-name">Rahul Sharma</div><div class="k-role">SDE II</div><div class="k-refby">by Priya Rao</div><div style="margin-top:5px;font-size:10px;color:var(--green);font-weight:600">Joined Apr 22</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div class="panel" id="panel-rec-analytics">
+        <div class="page-header"><div class="page-title">Analytics</div><div class="page-sub">Referral program performance — Q2 2025</div></div>
+        <div class="analytics-grid">
+          <div class="chart-card anim d1"><div class="chart-title">Referrals by role</div><div class="bar-chart"><div class="bar-col"><div class="bar-fill" style="height:80px"></div><div class="bar-lbl">Backend</div></div><div class="bar-col"><div class="bar-fill" style="height:60px"></div><div class="bar-lbl">PM</div></div><div class="bar-col"><div class="bar-fill" style="height:50px"></div><div class="bar-lbl">Data</div></div><div class="bar-col"><div class="bar-fill" style="height:40px"></div><div class="bar-lbl">SDE II</div></div><div class="bar-col"><div class="bar-fill" style="height:28px"></div><div class="bar-lbl">DevOps</div></div><div class="bar-col"><div class="bar-fill" style="height:18px"></div><div class="bar-lbl">Design</div></div></div></div>
+          <div class="chart-card anim d2"><div class="chart-title">Monthly trend</div><div class="bar-chart"><div class="bar-col"><div class="bar-fill" style="height:28px;opacity:.3"></div><div class="bar-lbl">Nov</div></div><div class="bar-col"><div class="bar-fill" style="height:36px;opacity:.35"></div><div class="bar-lbl">Dec</div></div><div class="bar-col"><div class="bar-fill" style="height:44px;opacity:.45"></div><div class="bar-lbl">Jan</div></div><div class="bar-col"><div class="bar-fill" style="height:60px;opacity:.6"></div><div class="bar-lbl">Feb</div></div><div class="bar-col"><div class="bar-fill" style="height:68px;opacity:.75"></div><div class="bar-lbl">Mar</div></div><div class="bar-col"><div class="bar-fill" style="height:80px"></div><div class="bar-lbl">Apr</div></div></div></div>
+        </div>
+        <div class="analytics-grid">
+          <div class="chart-card anim d3"><div class="chart-title">Time to hire</div><div class="big-metric" style="color:var(--navy)">28 days</div><div class="big-metric-sub">Average for referral hires</div><div class="big-metric-trend trend-up">↑ 38% faster than non-referral (45 days)</div></div>
+          <div class="chart-card anim d4"><div class="chart-title">Conversion rate</div><div class="big-metric" style="color:var(--green)">17%</div><div class="big-metric-sub">Referral hire rate this quarter</div><div class="big-metric-trend trend-up">↑ 5.7× industry average (3%)</div></div>
+        </div>
+        <div class="chart-card anim d5"><div class="chart-title">Full pipeline funnel — Q2 2025</div>
+          <div class="funnel-row"><div class="funnel-label">Applied</div><div class="funnel-track"><div class="funnel-fill" style="width:100%;background:var(--navy)">24 candidates</div></div></div>
+          <div class="funnel-row"><div class="funnel-label">Screening</div><div class="funnel-track"><div class="funnel-fill" style="width:70%;background:#1e40af">17 candidates</div></div></div>
+          <div class="funnel-row"><div class="funnel-label">Interview</div><div class="funnel-track"><div class="funnel-fill" style="width:50%;background:#2563eb">12 candidates</div></div></div>
+          <div class="funnel-row"><div class="funnel-label">Offer</div><div class="funnel-track"><div class="funnel-fill" style="width:25%;background:var(--gk-orange)">6 candidates</div></div></div>
+          <div class="funnel-row"><div class="funnel-label">Hired</div><div class="funnel-track"><div class="funnel-fill" style="width:17%;background:var(--green)">4 candidates</div></div></div>
+        </div>
+      </div>
+
+      <!-- TOP REFERRERS -->
+      <div class="panel" id="panel-rec-lb">
+        <div class="page-header"><div class="page-title">Top Referrers</div><div class="page-sub">Q2 2025 rankings by hire outcome</div></div>
+        <div class="lb-card anim">
+          <div class="lb-row"><div class="lb-rank rank-1">1</div><div class="lb-av" style="background:#FEF3C7;color:#92400E">AK</div><div class="lb-info"><div class="lb-name">Arjun Kumar</div><div class="lb-dept">Engineering · 5 referrals · 3 hires</div><div class="lb-bar-bg"><div class="lb-bar-fill" style="width:100%"></div></div></div><div style="text-align:right"><div class="lb-pts">1,800 pts</div><div class="lb-hires">3 hires · ₹60K</div></div></div>
+          <div class="lb-row me"><div class="lb-rank rank-2">2</div><div class="lb-av" style="background:#FFF7ED;color:var(--gk-orange)">PR</div><div class="lb-info"><div class="lb-name">Priya Rao (You)</div><div class="lb-dept">Product · 7 referrals · 2 hires</div><div class="lb-bar-bg"><div class="lb-bar-fill" style="width:78%"></div></div></div><div style="text-align:right"><div class="lb-pts">1,240 pts</div><div class="lb-hires">2 hires · ₹40K</div></div></div>
+          <div class="lb-row"><div class="lb-rank rank-3">3</div><div class="lb-av" style="background:#EFF6FF;color:var(--blue)">SV</div><div class="lb-info"><div class="lb-name">Sanjay Verma</div><div class="lb-dept">Design · 3 referrals · 1 hire</div><div class="lb-bar-bg"><div class="lb-bar-fill" style="width:55%"></div></div></div><div style="text-align:right"><div class="lb-pts">820 pts</div><div class="lb-hires">1 hire · ₹20K</div></div></div>
+          <div class="lb-row"><div class="lb-rank" style="color:var(--text3)">4</div><div class="lb-av" style="background:#F0FDFA;color:var(--teal)">MJ</div><div class="lb-info"><div class="lb-name">Meera Jain</div><div class="lb-dept">Marketing · 4 referrals · 1 hire</div><div class="lb-bar-bg"><div class="lb-bar-fill" style="width:42%"></div></div></div><div style="text-align:right"><div class="lb-pts">640 pts</div><div class="lb-hires">1 hire · ₹20K</div></div></div>
+          <div class="lb-row"><div class="lb-rank" style="color:var(--text3)">5</div><div class="lb-av" style="background:#FEF2F2;color:var(--red)">RK</div><div class="lb-info"><div class="lb-name">Rohit Kapoor</div><div class="lb-dept">Sales · 2 referrals · 0 hires</div><div class="lb-bar-bg"><div class="lb-bar-fill" style="width:12%;background:var(--bg4)"></div></div></div><div style="text-align:right"><div class="lb-pts" style="color:var(--text3)">200 pts</div><div class="lb-hires" style="color:var(--text3)">0 hires</div></div></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div><!-- app-shell -->
+
+<!-- DRAWERS -->
+<div class="drawer-overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="emp-drawer"><div class="drawer-header"><button class="drawer-close" onclick="closeDrawer()">✕</button><div><div class="drawer-title" id="ed-title">—</div><div id="ed-status" style="margin-top:3px"></div></div></div><div class="drawer-body" id="ed-body"></div></div>
+<div class="drawer" id="rec-drawer" style="width:500px"><div class="drawer-header"><button class="drawer-close" onclick="closeDrawer()">✕</button><div><div class="drawer-title" id="rd-title">—</div><div id="rd-status" style="margin-top:3px"></div></div></div><div class="drawer-body" id="rd-body"></div></div>
+<div class="drawer" id="role-drawer" style="width:440px"><div class="drawer-header"><button class="drawer-close" onclick="closeDrawer()">✕</button><div><div class="drawer-title" id="role-d-title">Role details</div><div id="role-d-status" style="margin-top:3px"></div></div></div><div class="drawer-body" id="role-d-body"></div></div>
+
+<div class="toast-container" id="toasts"></div>
+
+<script>
+var currentRole = 'employee';
+var notifOpen = false;
+
+var roleData = {
+  sbe:{id:'sbe',title:'Sr. Backend Engineer',dept:'Engineering',team:'Checkout Platform',location:'Bengaluru',exp:'5+ years',skills:['Node.js','Go','Kafka','Redis','PostgreSQL'],bonus:'₹20,000',urgency:'Urgent',posted:'Apr 10, 2025',openings:2,jd:'Own critical components of our checkout infrastructure serving 10M+ monthly checkouts. Work on high-throughput, low-latency systems.',hm:{name:'Rahul Verma',title:'Engineering Manager',initials:'RV',bg:'#EFF6FF',color:'#1D4ED8'}},
+  pm:{id:'pm',title:'Product Manager — RTO',dept:'Product',team:'RTO Intelligence',location:'Delhi',exp:'4+ years',skills:['D2C','Fintech','AI/ML','Data-driven'],bonus:'₹20,000',urgency:'Active',posted:'Apr 5, 2025',openings:1,jd:'Lead the product vision for GoKwik\'s RTO AI platform working with merchants, ML engineers and data scientists.',hm:{name:'Sneha Agarwal',title:'VP Product',initials:'SA',bg:'#F0FDFA',color:'#0891B2'}},
+  da:{id:'da',title:'Data Analyst',dept:'Analytics',team:'Growth',location:'Remote',exp:'2+ years',skills:['SQL','Python','Trino','Dashboards'],bonus:'₹10,000',urgency:'Active',posted:'Apr 14, 2025',openings:2,jd:'Drive data-informed decisions. Build dashboards, run cohort analyses and surface insights on checkout conversion and merchant performance.',hm:{name:'Ankit Joshi',title:'Head of Analytics',initials:'AJ',bg:'#FFF7ED',color:'#D97706'}},
+  fe:{id:'fe',title:'SDE II — Frontend',dept:'Engineering',team:'KwikCheckout',location:'Bengaluru',exp:'3+ years',skills:['React','TypeScript','Performance','WebVitals'],bonus:'₹20,000',urgency:'Urgent',posted:'Apr 8, 2025',openings:1,jd:'Build the checkout UI powering millions of monthly transactions. Own performance, A/B experiments and accessibility.',hm:{name:'Rahul Verma',title:'Engineering Manager',initials:'RV',bg:'#EFF6FF',color:'#1D4ED8'}},
+  do:{id:'do',title:'DevOps Engineer',dept:'Engineering',team:'Infrastructure',location:'Bengaluru',exp:'3+ years',skills:['Kubernetes','AWS','Terraform','CI/CD'],bonus:'₹15,000',urgency:'Active',posted:'Mar 28, 2025',openings:1,jd:'Manage and scale cloud infrastructure supporting high-throughput D2C checkout. Own CI/CD pipelines, K8s clusters and observability.',hm:{name:'Deepak Nair',title:'VP Engineering',initials:'DN',bg:'#F5F3FF',color:'#7C3AED'}},
+  ml:{id:'ml',title:'ML Engineer',dept:'Engineering',team:'RTO AI',location:'Bengaluru',exp:'4+ years',skills:['PyTorch','XGBoost','Feature Engg','MLOps'],bonus:'₹25,000',urgency:'Urgent',posted:'Apr 18, 2025',openings:2,jd:'Build ML models predicting RTO risk on COD orders. Work with terabytes of transaction data to improve accuracy and deploy models at scale.',hm:{name:'Priya Menon',title:'Head of AI/ML',initials:'PM',bg:'#F0FDF4',color:'#0D9E6A'}},
+  ux:{id:'ux',title:'UX Designer',dept:'Design',team:'Product Design',location:'Delhi',exp:'3+ years',skills:['Figma','User Research','SaaS','Prototyping'],bonus:'₹10,000',urgency:'Active',posted:'Apr 2, 2025',openings:1,jd:'Design intuitive checkout experiences for merchants and consumers. Own end-to-end UX across GoKwik\'s product suite.',hm:{name:'Kavita Singh',title:'Design Lead',initials:'KS',bg:'#FFFBEB',color:'#D97706'}},
+  sm:{id:'sm',title:'Enterprise Sales Manager',dept:'Sales',team:'Enterprise',location:'Mumbai',exp:'5+ years',skills:['SaaS Sales','D2C','B2B','CRM'],bonus:'₹20,000',urgency:'Active',posted:'Mar 20, 2025',openings:2,jd:'Drive enterprise sales for GoKwik checkout and RTO products. Build relationships with leading D2C brands and close high-value accounts.',hm:{name:'Vikas Sharma',title:'VP Sales',initials:'VS',bg:'#FEF2F2',color:'#DC2626'}},
+  cs:{id:'cs',title:'Customer Success Manager',dept:'Growth',team:'Merchant Success',location:'Bengaluru',exp:'2+ years',skills:['Account Mgmt','SaaS','D2C','Onboarding'],bonus:'₹10,000',urgency:'Active',posted:'Apr 16, 2025',openings:3,jd:'Own success and retention of GoKwik\'s merchant portfolio. Drive adoption, reduce churn and identify upsell opportunities.',hm:{name:'Ritu Bhatia',title:'Head of Customer Success',initials:'RB',bg:'#F0FDFA',color:'#0891B2'}},
+};
+var allRoles = Object.values(roleData);
+var currentRoleView = 'list';
+
+var candidates = {
+  riya:{name:'Riya Sharma',role:'Sr. Backend Engineer',statusPill:'<span class="pill p-amber">Interview</span>',info:[['Role','Sr. Backend Engineer'],['Status','Interview — Round 2'],['Referred by','Priya Rao'],['Applied','Apr 10, 2025'],['AI match','94%'],['Email','riya.sharma@gmail.com']],tl:[{l:'Referral submitted',s:'Priya Rao referred Riya',d:'Apr 10',st:'done'},{l:'Profile accepted',s:'Strong backend background',d:'Apr 12',st:'done'},{l:'Round 1 — Coding',s:'Passed (8/10)',d:'Apr 18',st:'done'},{l:'Round 2 — System Design',s:'Scheduled — Rahul & Kavita',d:'Apr 28',st:'active'},{l:'Offer',s:'Pending outcome',d:'—',st:'pending'}]},
+  neha:{name:'Neha Sinha',role:'Product Manager',statusPill:'<span class="pill p-teal">Offer Extended</span>',info:[['Role','Product Manager'],['Status','Offer Extended'],['Referred by','Priya Rao'],['Applied','Mar 18, 2025'],['Offer CTC','₹22,00,000/yr'],['Expected joining','May 5, 2025']],tl:[{l:'Submitted',s:'Priya Rao referred Neha',d:'Mar 18',st:'done'},{l:'Profile accepted',s:'6 yrs PM experience',d:'Mar 20',st:'done'},{l:'HR Screen',s:'Cleared',d:'Mar 25',st:'done'},{l:'Case Study',s:'Excellent — passed',d:'Mar 31',st:'done'},{l:'Leadership round',s:'Cleared with VP Product',d:'Apr 5',st:'done'},{l:'Offer extended',s:'₹22L CTC — verbal accept',d:'Apr 12',st:'done'}]},
+  karan:{name:'Karan Gupta',role:'Data Analyst',statusPill:'<span class="pill p-blue">Under Review</span>',info:[['Role','Data Analyst'],['Status','Under Review'],['Referred by','Priya Rao'],['Applied','Apr 20, 2025'],['AI match','78%'],['LinkedIn','linkedin.com/in/karangupta']],tl:[{l:'Submitted',s:'Priya Rao referred Karan',d:'Apr 20',st:'done'},{l:'Profile review',s:'TA reviewing — 1–2 days',d:'Apr 22',st:'active'},{l:'Screening call',s:'Pending',d:'—',st:'pending'},{l:'Interview',s:'Pending',d:'—',st:'pending'}]},
+  sunita:{name:'Sunita Roy',role:'SDE II — Frontend',statusPill:'<span class="pill p-green">Hired ✓</span>',info:[['Role','SDE II — Frontend'],['Status','Hired'],['Referred by','Priya Rao'],['Joined','Jan 28, 2025'],['AI match','88%'],['Bonus paid','₹20,000']],tl:[{l:'Submitted',s:'Priya Rao referred Sunita',d:'Jan 12',st:'done'},{l:'Profile accepted',s:'React + TS expertise',d:'Jan 14',st:'done'},{l:'Technical round',s:'Passed — top quartile',d:'Jan 18',st:'done'},{l:'Design round',s:'Commended',d:'Jan 22',st:'done'},{l:'Offer accepted',s:'₹18L CTC',d:'Jan 24',st:'done'},{l:'Joined GoKwik',s:'Day 1 complete',d:'Jan 28',st:'done'}]},
+  dev:{name:'Dev Anand',role:'SDE II',statusPill:'<span class="pill p-blue">Applied</span>',info:[['Role','SDE II'],['Status','Applied — pending review'],['Referred by','Arjun Kumar'],['Applied','Apr 21, 2025'],['AI match','91%'],['Experience','4 years']],tl:[{l:'Submitted',s:'Arjun Kumar referred Dev',d:'Apr 21',st:'done'},{l:'TA review',s:'Pending — in queue',d:'—',st:'active'},{l:'Screening',s:'Pending',d:'—',st:'pending'}]},
+};
+
+
+// ── MY REFERRALS STORE (seeded from existing data) ─────────────────────────
+var myReferrals = [
+  {
+    id:'riya', name:'Riya Sharma', role:'Sr. Backend Engineer',
+    status:'Interview', statusPill:'<span class="pill p-amber">Interview</span>',
+    date:'Apr 10, 2025', meta:'Round 2 on Apr 28', pipDots:[1,1,2,0,0],
+    avBg:'#EEF2FF', avColor:'var(--navy)',
+    bonusNote:'12 days in pipeline',
+    info:[['Role','Sr. Backend Engineer'],['Status','Interview — Round 2'],['Referred by','Priya Rao'],['Applied','Apr 10, 2025'],['AI match','94%'],['Email','riya.sharma@gmail.com']],
+    tl:[{l:'Referral submitted',s:'Priya Rao referred Riya',d:'Apr 10',st:'done'},{l:'Profile accepted',s:'Strong backend background',d:'Apr 12',st:'done'},{l:'Round 1 — Coding',s:'Passed (8/10)',d:'Apr 18',st:'done'},{l:'Round 2 — System Design',s:'Scheduled — Rahul & Kavita',d:'Apr 28',st:'active'},{l:'Offer',s:'Pending outcome',d:'—',st:'pending'}],
+  },
+  {
+    id:'neha', name:'Neha Sinha', role:'Product Manager',
+    status:'Offer Extended', statusPill:'<span class="pill p-teal">Offer Extended</span>',
+    date:'Mar 18, 2025', meta:'Offer ₹22L CTC', pipDots:[1,1,1,1,2],
+    avBg:'#F0FDF4', avColor:'var(--green)',
+    bonusNote:'Bonus ₹20K pending',
+    info:[['Role','Product Manager'],['Status','Offer Extended'],['Referred by','Priya Rao'],['Applied','Mar 18, 2025'],['Offer CTC','₹22,00,000/yr'],['Expected joining','May 5, 2025']],
+    tl:[{l:'Submitted',s:'Priya Rao referred Neha',d:'Mar 18',st:'done'},{l:'Profile accepted',s:'6 yrs PM experience',d:'Mar 20',st:'done'},{l:'HR Screen',s:'Cleared',d:'Mar 25',st:'done'},{l:'Case Study',s:'Excellent — passed',d:'Mar 31',st:'done'},{l:'Leadership round',s:'Cleared with VP Product',d:'Apr 5',st:'done'},{l:'Offer extended',s:'₹22L CTC — verbal accept',d:'Apr 12',st:'done'}],
+  },
+  {
+    id:'karan', name:'Karan Gupta', role:'Data Analyst',
+    status:'Under Review', statusPill:'<span class="pill p-blue">Under Review</span>',
+    date:'Apr 20, 2025', meta:'Under review', pipDots:[1,2,0,0,0],
+    avBg:'#FFF7ED', avColor:'var(--gk-orange)',
+    bonusNote:'3 days since submission',
+    info:[['Role','Data Analyst'],['Status','Under Review'],['Referred by','Priya Rao'],['Applied','Apr 20, 2025'],['AI match','78%'],['LinkedIn','linkedin.com/in/karangupta']],
+    tl:[{l:'Submitted',s:'Priya Rao referred Karan',d:'Apr 20',st:'done'},{l:'Profile review',s:'TA reviewing — 1–2 days',d:'Apr 22',st:'active'},{l:'Screening call',s:'Pending',d:'—',st:'pending'},{l:'Interview',s:'Pending',d:'—',st:'pending'}],
+  },
+  {
+    id:'amit', name:'Amit Joshi', role:'DevOps Engineer',
+    status:'Rejected', statusPill:'<span class="pill p-red">Rejected</span>',
+    date:'Feb 5, 2025', meta:'Added to talent pool', pipDots:[1,0,0,0,0],
+    avBg:'#FEF2F2', avColor:'var(--red)',
+    bonusNote:'Added to talent pool',
+    info:[['Role','DevOps Engineer'],['Status','Rejected'],['Referred by','Priya Rao'],['Applied','Feb 5, 2025'],['Reason','Skills gap in Kubernetes']],
+    tl:[{l:'Submitted',s:'Priya Rao referred Amit',d:'Feb 5',st:'done'},{l:'Profile review',s:'Not shortlisted',d:'Feb 7',st:'done'},{l:'Closed',s:'Added to talent pool',d:'Feb 8',st:'done'}],
+  },
+  {
+    id:'sunita', name:'Sunita Roy', role:'SDE II — Frontend',
+    status:'Hired', statusPill:'<span class="pill p-green">Hired ✓</span>',
+    date:'Jan 12, 2025', meta:'Joined Jan 28 · Bonus ₹20K paid', pipDots:[1,1,1,1,1],
+    avBg:'#F0FDF4', avColor:'var(--green)',
+    bonusNote:'₹20,000 bonus paid',
+    info:[['Role','SDE II — Frontend'],['Status','Hired'],['Referred by','Priya Rao'],['Joined','Jan 28, 2025'],['AI match','88%'],['Bonus paid','₹20,000']],
+    tl:[{l:'Submitted',s:'Priya Rao referred Sunita',d:'Jan 12',st:'done'},{l:'Profile accepted',s:'React + TS expertise',d:'Jan 14',st:'done'},{l:'Technical round',s:'Passed — top quartile',d:'Jan 18',st:'done'},{l:'Design round',s:'Commended',d:'Jan 22',st:'done'},{l:'Offer accepted',s:'₹18L CTC',d:'Jan 24',st:'done'},{l:'Joined GoKwik',s:'Day 1 complete',d:'Jan 28',st:'done'}],
+  },
+];
+
+// Sync candidates store from myReferrals
+myReferrals.forEach(function(r){ candidates[r.id] = r; });
+
+function setRole(r) {
+  currentRole = r;
+  document.getElementById('btn-emp').classList.toggle('active', r==='employee');
+  document.getElementById('btn-rec').classList.toggle('active', r==='recruiter');
+  document.getElementById('emp-nav').style.display = r==='employee'?'block':'none';
+  document.getElementById('rec-nav').style.display = r==='recruiter'?'block':'none';
+  document.getElementById('user-av').textContent = r==='employee'?'PR':'TA';
+  document.getElementById('user-name-sb').textContent = r==='employee'?'Priya Rao':'TA Team';
+  document.getElementById('user-dept-sb').textContent = r==='employee'?'Product · Bengaluru':'Recruiter';
+  var defaultPanel = r==='employee'?'emp-dash':'rec-dash';
+  nav(defaultPanel, null);
+  var firstNav = r==='employee'?document.querySelector('#emp-nav .nav-item'):document.querySelector('#rec-nav .nav-item');
+  document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+  if(firstNav) firstNav.classList.add('active');
+}
+
+function nav(id, el) {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  var p = document.getElementById('panel-'+id);
+  if(p) p.classList.add('active');
+  var navEl = currentRole==='employee'?document.getElementById('emp-nav'):document.getElementById('rec-nav');
+  if(navEl) navEl.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('main').scrollTo(0,0);
+  closeDrawer();
+}
+
+function toggleNotif() {
+  notifOpen = !notifOpen;
+  document.getElementById('notif-dd').classList.toggle('open', notifOpen);
+}
+function clearNotifs() {
+  document.querySelectorAll('.notif-item.unread').forEach(i=>i.classList.remove('unread'));
+  document.getElementById('bell-dot').style.display='none';
+  notifOpen=false; document.getElementById('notif-dd').classList.remove('open');
+  toast('All notifications marked as read','green');
+}
+document.addEventListener('click',function(e){
+  if(!e.target.closest('#notif-dd')&&!e.target.closest('#notif-btn')&&notifOpen){notifOpen=false;document.getElementById('notif-dd').classList.remove('open');}
+});
+
+function infoRows(arr){return arr.map(r=>'<div class="info-row"><span class="info-key">'+r[0]+'</span><span class="info-val">'+r[1]+'</span></div>').join('');}
+function tlHtml(items){return items.map(t=>{var cls=t.st==='done'?'td-done':t.st==='active'?'td-active':'td-pending';var sym=t.st==='done'?'✓':t.st==='active'?'→':'·';return '<div class="tl-item"><div class="tl-dot '+cls+'">'+sym+'</div><div class="tl-content"><div class="tl-label">'+t.l+'</div><div class="tl-sub">'+t.s+'</div><div class="tl-date">'+t.d+'</div></div></div>';}).join('');}
+
+function openEmpDrawer(id){
+  var d=candidates[id];if(!d)return;
+  document.getElementById('ed-title').textContent=d.name;
+  document.getElementById('ed-status').innerHTML=d.statusPill+' <span style="font-size:11px;color:var(--text3);margin-left:5px">'+d.role+'</span>';
+  var skillsHtml = (d.skills && d.skills.length)
+    ? '<div class="drawer-section"><div class="drawer-section-title">Skills</div><div style="display:flex;flex-wrap:wrap;gap:6px">' + d.skills.map(function(s){return '<span class="rc-tag" style="padding:4px 10px;font-size:11px">'+s+'</span>';}).join('') + '</div></div>'
+    : '';
+  var summaryHtml = d.summary
+    ? '<div class="drawer-section"><div class="drawer-section-title">AI Summary</div><p style="font-size:12px;color:var(--text2);line-height:1.7">'+d.summary+'</p></div>'
+    : '';
+  document.getElementById('ed-body').innerHTML =
+    '<div class="drawer-section"><div class="drawer-section-title">Candidate info</div>'+infoRows(d.info)+'</div>' +
+    summaryHtml + skillsHtml +
+    '<div class="drawer-section"><div class="drawer-section-title">Application timeline</div><div class="timeline">'+tlHtml(d.tl)+'</div></div>';
+  document.getElementById('emp-drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function openRecDrawer(id){
+  var d=candidates[id];if(!d)return;
+  document.getElementById('rd-title').textContent=d.name;
+  document.getElementById('rd-status').innerHTML=d.statusPill+' <span style="font-size:11px;color:var(--text3);margin-left:5px">'+d.role+'</span>';
+  document.getElementById('rd-body').innerHTML='<div class="drawer-section"><div class="drawer-section-title">Candidate details</div>'+infoRows(d.info)+'</div><div class="drawer-section"><div class="drawer-section-title">Recruiter actions</div><div class="action-row"><button class="act-btn act-accept" onclick="toast(\'Status updated\',\'green\')">Move to next stage</button><button class="act-btn act-interview" onclick="toast(\'Interviewer assigned\',\'navy\')">Assign interviewer</button><button class="act-btn act-reject" onclick="toast(\'Candidate rejected\',\'red\')">Reject</button><button class="act-btn act-note" onclick="toast(\'Note saved\',\'green\')">Add note</button></div></div><div class="drawer-section"><div class="drawer-section-title">Pipeline timeline</div><div class="timeline">'+tlHtml(d.tl)+'</div></div>';
+  document.getElementById('rec-drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function openRoleDrawer(id){
+  var r=roleData[id];if(!r){nav('emp-submit',null);return;}
+  document.getElementById('role-d-title').textContent=r.title;
+  document.getElementById('role-d-status').innerHTML='<span class="pill '+(r.urgency==='Urgent'?'p-red':'p-green')+'">'+r.urgency+'</span><span style="font-size:11px;color:var(--text3);margin-left:6px">'+r.dept+' · '+r.team+'</span>';
+  var tags=r.skills.map(s=>'<span class="rc-tag" style="padding:3px 9px;font-size:11px">'+s+'</span>').join('');
+  document.getElementById('role-d-body').innerHTML=
+    '<div class="drawer-section"><div class="drawer-section-title">Role details</div>'+infoRows([['Team',r.dept+' · '+r.team],['Location','📍 '+r.location],['Experience',r.exp],['Openings',r.openings+' position'+(r.openings>1?'s':'')],['Posted',r.posted],['Referral bonus',r.bonus]])+'</div>'+
+    '<div class="drawer-section"><div class="drawer-section-title">Hiring Manager</div><div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg3);border-radius:var(--radius-sm);border:1px solid var(--border)"><div style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:'+r.hm.bg+';color:'+r.hm.color+';flex-shrink:0">'+r.hm.initials+'</div><div><div style="font-size:13px;font-weight:700;color:var(--text)">'+r.hm.name+'</div><div style="font-size:11px;color:var(--text3);margin-top:2px">'+r.hm.title+'</div></div></div></div>'+
+    '<div class="drawer-section"><div class="drawer-section-title">Required skills</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+tags+'</div></div>'+
+    '<div class="drawer-section"><div class="drawer-section-title">About this role</div><p style="font-size:13px;color:var(--text2);line-height:1.7">'+r.jd+'</p></div>'+
+    '<div class="drawer-section"><button style="width:100%;padding:11px;font-size:13px;font-weight:700;background:var(--navy);color:white;border:none;border-radius:var(--radius-sm);cursor:pointer;font-family:var(--font)" onclick="closeDrawer();nav(\'emp-submit\',null)">Refer Someone for this Role →</button></div>';
+  document.getElementById('role-drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeDrawer(){['emp-drawer','rec-drawer','role-drawer'].forEach(id=>document.getElementById(id).classList.remove('open'));document.getElementById('overlay').classList.remove('open');}
+
+function renderRoles(roles){
+  var lc=document.getElementById('roles-list-container');
+  var gc=document.getElementById('roles-grid-container');
+  var em=document.getElementById('roles-empty');
+  document.getElementById('roles-count-num').textContent=roles.length;
+  if(!roles.length){lc.innerHTML='';gc.innerHTML='';em.style.display='block';return;}
+  em.style.display='none';
+  lc.innerHTML=roles.map(r=>{
+    var urgCol=r.urgency==='Urgent'?'var(--red)':'var(--green)';
+    var urgDot=r.urgency==='Urgent'?'urgent':'normal';
+    var tags=r.skills.map(s=>'<span class="rc-tag">'+s+'</span>').join('');
+    return '<div class="role-list-row anim" onclick="openRoleDrawer(\''+r.id+'\')">'+
+      '<div class="rlr-top">'+
+        '<div class="rlr-left">'+
+          '<div style="display:flex;align-items:center;gap:10px;margin-bottom:2px">'+
+            '<div class="rlr-title">'+r.title+'</div>'+
+            '<span class="rc-urgency"><span class="urgency-dot '+urgDot+'"></span><span style="color:'+urgCol+';font-size:10px;font-weight:700">'+r.urgency+'</span></span>'+
+          '</div>'+
+          '<div class="rlr-dept">'+r.dept+' &nbsp;·&nbsp; '+r.team+'</div>'+
+          '<div class="rlr-meta">'+
+            '<span class="rlr-meta-item">📍 '+r.location+'</span>'+
+            '<span class="rlr-meta-item">⏱ '+r.exp+'</span>'+
+            '<span class="rlr-meta-item">👥 '+r.openings+' opening'+(r.openings>1?'s':'')+'</span>'+
+            '<span class="rlr-meta-item">📅 '+r.posted+'</span>'+
+          '</div>'+
+          '<div class="rlr-tags">'+tags+'</div>'+
+        '</div>'+
+        '<div class="rlr-right">'+
+          '<button class="rc-refer-btn" onclick="event.stopPropagation();openRoleDrawer(\''+r.id+'\')">Refer Someone →</button>'+
+          '<div style="text-align:right"><div class="rlr-bonus">Bonus '+r.bonus+'</div><div style="font-size:10px;color:var(--text3)">on successful hire</div></div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="rlr-bottom">'+
+        '<div class="rlr-hm">'+
+          '<div class="rlr-hm-av" style="background:'+r.hm.bg+';color:'+r.hm.color+'">'+r.hm.initials+'</div>'+
+          '<div><div style="font-size:9px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:0.06em">Hiring Manager</div><div class="rlr-hm-name">'+r.hm.name+'</div><div class="rlr-hm-label">'+r.hm.title+'</div></div>'+
+        '</div>'+
+        '<button class="act-btn act-interview" style="font-size:11px;padding:4px 11px" onclick="event.stopPropagation();openRoleDrawer(\''+r.id+'\')">View Details →</button>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+  gc.innerHTML=roles.map(r=>{
+    var urgCol=r.urgency==='Urgent'?'var(--red)':'var(--green)';
+    var urgDot=r.urgency==='Urgent'?'urgent':'normal';
+    var tags=r.skills.map(s=>'<span class="rc-tag">'+s+'</span>').join('');
+    return '<div class="role-card anim" onclick="openRoleDrawer(\''+r.id+'\')">'+
+      '<div class="rc-top"><div><div class="rc-title">'+r.title+'</div><div class="rc-dept">'+r.dept+' · '+r.team+'</div></div><span class="rc-urgency"><span class="urgency-dot '+urgDot+'"></span><span style="color:'+urgCol+';font-size:10px;font-weight:700">'+r.urgency+'</span></span></div>'+
+      '<div style="display:flex;align-items:center;gap:7px;margin:7px 0 4px"><div style="width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;background:'+r.hm.bg+';color:'+r.hm.color+'">'+r.hm.initials+'</div><span style="font-size:10px;color:var(--text3)">'+r.hm.name+'</span></div>'+
+      '<div class="rc-tags">'+tags+'</div>'+
+      '<div class="rc-bottom"><div><div class="rc-meta">📍 '+r.location+'</div><div style="font-size:10px;color:var(--gk-orange);font-weight:700;margin-top:2px">Bonus '+r.bonus+'</div></div><button class="rc-refer-btn" onclick="event.stopPropagation();openRoleDrawer(\''+r.id+'\')">Refer →</button></div>'+
+    '</div>';
+  }).join('');
+}
+
+// ── FILTER STATE ─────────────────────────────────────────────────
+var filterState = {loc:[], dept:[], job:[]};
+var filterLabels = {loc:'Location', dept:'Department', job:'Job Opportunity'};
+var activePopId  = null;
+
+function openPop(popId, btn) {
+  // Close any other open popover
+  if (activePopId && activePopId !== popId) {
+    document.getElementById(activePopId).classList.remove('open');
+  }
+  var pop = document.getElementById(popId);
+  var opening = !pop.classList.contains('open');
+  // Position using fixed coords from button bounding rect
+  if (opening) {
+    var rect = btn.getBoundingClientRect();
+    pop.style.top  = (rect.bottom + 6) + 'px';
+    pop.style.left = rect.left + 'px';
+  }
+  pop.classList.toggle('open');
+  activePopId = opening ? popId : null;
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.rsb-fp-wrap')) {
+    document.querySelectorAll('.filter-popover.open').forEach(function(p){
+      p.classList.remove('open');
+    });
+    activePopId = null;
+  }
+});
+
+function fpClick(el) {
+  var key = el.getAttribute('data-key');
+  var val = el.getAttribute('data-val');
+  var arr = filterState[key];
+  var idx = arr.indexOf(val);
+  if (idx === -1) { arr.push(val); el.classList.add('checked'); }
+  else            { arr.splice(idx,1); el.classList.remove('checked'); }
+  syncBtnLabel(key);
+  filterRoles();
+}
+
+function clearPop(key) {
+  filterState[key] = [];
+  document.querySelectorAll('#pop-' + key + ' .fp-item').forEach(function(el){
+    el.classList.remove('checked');
+  });
+  syncBtnLabel(key);
+  filterRoles();
+}
+
+function syncBtnLabel(key) {
+  var arr  = filterState[key];
+  var lbl  = document.getElementById('lbl-' + key);
+  var btn  = document.getElementById('btn-' + key);
+  var badge = btn.querySelector('.rsb-count');
+  if (arr.length === 0) {
+    lbl.textContent = filterLabels[key];
+    btn.classList.remove('has-selection');
+    if (badge) badge.style.display = 'none';
+  } else {
+    var firstLabel = btn.querySelector('.fp-item[data-val="'+arr[0]+'"] span, #pop-'+key+' .fp-item[data-val="'+arr[0]+'"] span');
+    lbl.textContent = arr.length === 1 ? arr[0] : filterLabels[key];
+    btn.classList.add('has-selection');
+    if (!badge) {
+      badge = document.createElement('span');
+      badge.className = 'rsb-count';
+      btn.appendChild(badge);
+    }
+    badge.textContent = arr.length;
+    badge.style.display = arr.length > 1 ? 'inline-flex' : 'none';
+  }
+}
+
+function filterRoles() {
+  var locs   = filterState.loc;
+  var depts  = filterState.dept;
+  var jobs   = filterState.job;
+  var search = (document.getElementById('filter-search').value || '').toLowerCase();
+  renderRoles(allRoles.filter(function(r) {
+    if (locs.length  && !locs.some(function(l)  { return r.location.includes(l); })) return false;
+    if (depts.length && depts.indexOf(r.dept) === -1) return false;
+    if (jobs.length  && jobs.indexOf(r.id) === -1)    return false;
+    if (search) {
+      var hay = (r.title+' '+r.dept+' '+r.team+' '+r.skills.join(' ')+' '+r.location).toLowerCase();
+      if (hay.indexOf(search) === -1) return false;
+    }
+    return true;
+  }));
+}
+
+function clearRoleFilters() {
+  ['loc','dept','job'].forEach(function(key) {
+    filterState[key] = [];
+    document.querySelectorAll('#pop-'+key+' .fp-item').forEach(function(el){
+      el.classList.remove('checked');
+    });
+    syncBtnLabel(key);
+  });
+  document.getElementById('filter-search').value = '';
+  renderRoles(allRoles);
+}
+
+// Bootstrap My Referrals
+renderReferralHistory();
+updateHistorySub();
+populateRoleFilter();
+function setRoleView(v){currentRoleView=v;document.getElementById('roles-list-view').style.display=v==='list'?'block':'none';document.getElementById('roles-grid-view').style.display=v==='grid'?'block':'none';document.getElementById('view-list-btn').classList.toggle('active',v==='list');document.getElementById('view-grid-btn').classList.toggle('active',v==='grid');}
+renderRoles(allRoles);
+
+function slackSimulate(){
+  var el=document.getElementById('slack-sim-response');
+  el.style.display='none';
+  setTimeout(function(){el.style.display='block';el.style.animation='fadeUp .3s ease';},500);
+  toast('Bot response received!','green');
+}
+
+// ── REFERRAL DATA STORE ────────────────────────────────────────────────────
+var avatarColors = [
+  {bg:'#EEF2FF',color:'var(--navy)'},{bg:'#F0FDF4',color:'var(--green)'},
+  {bg:'#FFF7ED',color:'var(--gk-orange)'},{bg:'#F5F3FF',color:'#7C3AED'},
+  {bg:'#F0FDFA',color:'var(--teal)'},{bg:'#EFF6FF',color:'#1D4ED8'},
+  {bg:'#FFFBEB',color:'#D97706'},{bg:'#FEF2F2',color:'var(--red)'}
+];
+var colorIdx = 0;
+
+function getInitials(name) {
+  return name.split(' ').map(function(w){return w[0]||'';}).join('').toUpperCase().slice(0,2);
+}
+
+function todayLabel() {
+  var d = new Date();
+  return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+}
+
+function submitReferral() {
+  var fname    = (document.getElementById('f-fname')||{}).value || '';
+  var lname    = (document.getElementById('f-lname')||{}).value || '';
+  var name     = (fname + ' ' + lname).trim();
+  var email    = (document.getElementById('f-email')||{}).value || '';
+  var role     = (document.getElementById('f-role')||{}).value || '';
+
+  if (!name.trim()) { toast('Please enter the candidate name', 'red'); return; }
+  if (!role) { toast('Please select a role', 'red'); return; }
+
+  var phone     = (document.getElementById('f-phone')||{}).value || '';
+  var linkedin  = (document.getElementById('f-linkedin')||{}).value || '';
+  var location  = (document.getElementById('f-location')||{}).value || '';
+  var noticeDays= (document.getElementById('f-notice-days')||{}).value || '';
+  var notice    = noticeDays ? noticeDays + ' days' : '';
+  var currCtc   = (document.getElementById('f-current-ctc')||{}).value || '';
+  var expCtc    = (document.getElementById('f-expected-ctc')||{}).value || '';
+  var expYrs    = (document.getElementById('f-exp-years')||{}).value || '';
+  var expMos    = (document.getElementById('f-exp-months')||{}).value || '0';
+  var exp       = expYrs ? expYrs + ' yrs ' + expMos + ' mo' : '';
+  var summary   = (document.getElementById('f-summary')||{}).value || '';
+  var notes     = (document.getElementById('f-notes')||{}).value || '';
+  var skills    = [];
+  document.querySelectorAll('#skills-chips span').forEach(function(el){ skills.push(el.textContent); });
+
+  var clr = avatarColors[colorIdx % avatarColors.length]; colorIdx++;
+  var id = 'ref_' + Date.now();
+  var today = todayLabel();
+
+  var newCandidate = {
+    id: id,
+    name: name,
+    role: role,
+    status: 'Under Review',
+    statusPill: '<span class="pill p-blue">Under Review</span>',
+    date: today,
+    meta: 'Just submitted',
+    pipDots: [1,0,0,0,0], // 1=done, 2=active, 0=pending
+    avBg: clr.bg, avColor: clr.color,
+    info: [
+      ['Role', role],
+      ['Status', 'Under Review — TA reviewing'],
+      ['Referred by', 'Priya Rao'],
+      ['Applied', today],
+      ['Email', email || '—'],
+      ['Phone', phone || '—'],
+      ['LinkedIn', linkedin || '—'],
+      ['Location', location || '—'],
+      ['Notice period', notice || '—'],
+      ['Current CTC', currCtc ? '₹' + Number(currCtc).toLocaleString('en-IN') + ' /yr' : '—'],
+      ['Expected CTC', expCtc ? '₹' + Number(expCtc).toLocaleString('en-IN') + ' /yr' : '—'],
+      ['Experience', exp || '—'],
+    ],
+    tl: [
+      {l:'Referral submitted', s:'Priya Rao referred ' + name, d: today, st:'done'},
+      {l:'TA review', s:'Reviewing profile — 1–2 business days', d:'—', st:'active'},
+      {l:'Screening call', s:'Pending', d:'—', st:'pending'},
+      {l:'Interview', s:'Pending', d:'—', st:'pending'},
+      {l:'Offer', s:'Pending', d:'—', st:'pending'},
+    ],
+    summary: summary,
+    skills: skills,
+    notes: notes,
+    isNew: true,
+  };
+
+  // Add to candidates store and referral list
+  candidates[id] = newCandidate;
+  myReferrals.unshift(newCandidate);
+
+  // Update dashboard stat
+  var statEl = document.querySelector('#panel-emp-dash .stat-value');
+  if (statEl) statEl.textContent = myReferrals.length;
+
+  // Update My Referrals badge in nav
+  var badges = document.querySelectorAll('#emp-nav .nav-badge');
+  if (badges[1]) badges[1].textContent = myReferrals.length;
+
+  // Re-render history list
+  renderReferralHistory();
+  updateHistorySub();
+
+  // Reset form
+  resetReferForm();
+
+  toast('Referral submitted! TA team notified.', 'green');
+  setTimeout(function() {
+    var histNav = document.querySelector('#emp-nav .nav-item:nth-child(5)');
+    nav('emp-history', histNav);
+    // Scroll to the new card after nav
+    setTimeout(function(){
+      var newCard = document.getElementById('refcard-' + id);
+      if (newCard) {
+        newCard.scrollIntoView({behavior:'smooth', block:'center'});
+        newCard.style.boxShadow = '0 0 0 2px var(--gk-orange)';
+        setTimeout(function(){ newCard.style.boxShadow = ''; }, 2000);
+      }
+    }, 200);
+  }, 800);
+}
+
+// ── REFERRAL LIST RENDER ───────────────────────────────────────────────────
+function buildPipTrack(dots) {
+  return dots.map(function(d){
+    var cls = d===1?'done':d===2?'active':'';
+    return '<div class="pip-seg '+cls+'"></div>';
+  }).join('');
+}
+
+function renderReferralHistory() {
+  var statusFilter = (document.getElementById('hist-filter-status')||{}).value || '';
+  var roleFilter   = (document.getElementById('hist-filter-role')||{}).value || '';
+
+  var filtered = myReferrals.filter(function(r){
+    if (statusFilter && r.status !== statusFilter) return false;
+    if (roleFilter && r.role !== roleFilter) return false;
+    return true;
+  });
+
+  var container = document.getElementById('referral-history-list');
+  if (!container) return;
+
+  if (!filtered.length) {
+    container.innerHTML = '<div class="empty-state"><div style="font-size:32px;margin-bottom:10px">📭</div><div style="font-size:14px;font-weight:700;color:var(--text2)">No referrals match the filter</div></div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(function(r, i) {
+    var initials = getInitials(r.name);
+    var pip = buildPipTrack(r.pipDots);
+    var newBadge = r.isNew ? '<span class="pill p-orange" style="font-size:9px;margin-left:6px">NEW</span>' : '';
+    return '<div class="ref-page-card anim" id="refcard-'+r.id+'" style="animation-delay:'+(i*0.05)+'s" onclick="openEmpDrawer(\''+r.id+'\')">' +
+      '<div class="rpc-top">' +
+        '<div class="ref-av" style="background:'+r.avBg+';color:'+r.avColor+'">'+initials+'</div>' +
+        '<div class="ref-info">' +
+          '<div class="ref-name">'+r.name+newBadge+'</div>' +
+          '<div class="ref-role">'+r.role+'</div>' +
+          '<div class="pip-track">'+pip+'</div>' +
+          '<div class="ref-meta"><span class="ref-meta-item">'+r.date+'</span><span class="ref-meta-item">'+r.meta+'</span></div>' +
+        '</div>' +
+        '<div class="ref-right">'+r.statusPill+'</div>' +
+      '</div>' +
+      '<div class="rpc-bottom">' +
+        '<span class="rpc-meta">'+(r.bonusNote||'Under review')+'</span>' +
+        '<span class="rpc-action">View details →</span>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  // Update count label
+  var lbl = document.getElementById('hist-count-label');
+  if (lbl) lbl.textContent = filtered.length + ' of ' + myReferrals.length + ' referrals';
+}
+
+function updateHistorySub() {
+  var sub = document.getElementById('history-sub');
+  if (!sub) return;
+  var hired = myReferrals.filter(function(r){ return r.status === 'Hired'; }).length;
+  var active = myReferrals.filter(function(r){ return r.status !== 'Hired' && r.status !== 'Rejected'; }).length;
+  sub.textContent = myReferrals.length + ' total referrals · ' + hired + ' hired · ' + active + ' active';
+}
+
+function populateRoleFilter() {
+  var sel = document.getElementById('hist-filter-role');
+  if (!sel) return;
+  var roles = [...new Set(myReferrals.map(function(r){return r.role;}))].filter(Boolean);
+  sel.innerHTML = '<option value="">All roles</option>' +
+    roles.map(function(r){ return '<option>'+r+'</option>'; }).join('');
+}
+
+
+function toggleSlack(el){el.classList.toggle('on');toast(el.classList.contains('on')?'Notification enabled':'Notification disabled','green');}
+
+
+// ── FORM MODE ─────────────────────────────────────────────────────────────
+var currentFormMode = 'manual';
+
+function setFormMode(mode) {
+  currentFormMode = mode;
+  var isAI = mode === 'ai';
+
+  // Toggle mode buttons
+  document.getElementById('mode-manual-btn').style.border    = isAI ? '2px solid var(--border2)' : '2px solid var(--gk-orange)';
+  document.getElementById('mode-manual-btn').style.background= isAI ? 'var(--bg2)' : 'var(--gk-orange-bg)';
+  document.getElementById('mode-ai-btn').style.border        = isAI ? '2px solid var(--gk-orange)' : '2px solid var(--border2)';
+  document.getElementById('mode-ai-btn').style.background    = isAI ? 'var(--gk-orange-bg)' : 'var(--bg2)';
+
+  // Swap badge inside buttons
+  document.getElementById('mode-manual-btn').querySelector('.pill') && (document.getElementById('mode-manual-btn').querySelector('.pill').style.display = isAI ? 'none' : '');
+  var aiPill = document.getElementById('mode-ai-btn').querySelector('.pill');
+
+  // Show/hide upload card and manual attach card
+  document.getElementById('resume-card').style.display          = isAI  ? 'block' : 'none';
+  document.getElementById('resume-attach-manual').style.display = isAI  ? 'none'  : 'block';
+}
+
+// ── MANUAL ATTACH (no parsing) ────────────────────────────────────────────
+function handleManualAttach(input, droppedFile) {
+  var file = droppedFile || (input && input.files && input.files[0]);
+  if (!file) return;
+  var ext = file.name.split('.').pop().toLowerCase();
+  if (!['pdf','doc','docx'].includes(ext)) { toast('Only PDF, DOC or DOCX', 'red'); return; }
+  if (file.size > 5 * 1024 * 1024) { toast('File exceeds 5 MB', 'red'); return; }
+  document.getElementById('manual-upload-zone').style.display   = 'none';
+  document.getElementById('manual-attach-preview').style.display = 'flex';
+  document.getElementById('manual-attach-icon').textContent = ext === 'pdf' ? '📕' : '📘';
+  document.getElementById('manual-attach-name').textContent = file.name;
+  document.getElementById('manual-attach-meta').textContent = ext.toUpperCase() + ' · ' + (file.size/1024/1024).toFixed(1) + ' MB';
+  toast('Resume attached', 'green');
+}
+function removeManualAttach() {
+  document.getElementById('resume-file-input-manual').value = '';
+  document.getElementById('manual-upload-zone').style.display    = 'block';
+  document.getElementById('manual-attach-preview').style.display = 'none';
+}
+
+// ── AI RESUME PARSE ───────────────────────────────────────────────────────
+function handleResumeUpload(input, droppedFile) {
+  var file = droppedFile || (input && input.files && input.files[0]);
+  if (!file) return;
+  var ext = file.name.split('.').pop().toLowerCase();
+  if (!['pdf','doc','docx'].includes(ext)) { toast('Only PDF, DOC or DOCX files are allowed', 'red'); return; }
+  if (file.size > 5 * 1024 * 1024) { toast('File exceeds 5 MB limit', 'red'); return; }
+
+  var sizeMB = (file.size / (1024*1024)).toFixed(1);
+  document.getElementById('resume-upload-zone').style.display = 'none';
+  document.getElementById('resume-preview').style.display = 'block';
+  document.getElementById('resume-file-icon').textContent = ext === 'pdf' ? '📕' : '📘';
+  document.getElementById('resume-file-name').textContent = file.name;
+  document.getElementById('resume-file-meta').textContent = ext.toUpperCase() + ' · ' + sizeMB + ' MB';
+  document.getElementById('resume-status-pill').className = 'pill p-amber';
+  document.getElementById('resume-status-pill').textContent = 'Parsing…';
+  document.getElementById('resume-parse-status').textContent = '✦ Reading resume with AI…';
+  document.getElementById('resume-parse-status').style.color = 'var(--gk-orange)';
+  document.getElementById('ai-parse-badge').style.display = 'inline-flex';
+  document.getElementById('ai-parse-badge').textContent = '✦ AI parsing…';
+  document.getElementById('ai-parse-badge').className = 'pill p-orange';
+
+  var bar = document.getElementById('resume-progress-bar');
+  var pct = 0;
+  var prog = setInterval(function() {
+    pct += Math.random() * 5 + 2;
+    if (pct >= 88) { clearInterval(prog); pct = 88; }
+    bar.style.width = pct + '%';
+  }, 120);
+
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var b64 = e.target.result.split(',')[1];
+    var mediaType = ext === 'pdf'
+      ? 'application/pdf'
+      : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+    document.getElementById('resume-parse-status').textContent = '✦ Claude is extracting details…';
+
+    fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: 'You are a resume parser. Return ONLY valid JSON, no markdown fences, no explanation. Shape:\n{\n  "first_name":"","last_name":"","email":"","phone":"","linkedin":"",\n  "gender":"","dob":"",\n  "exp_years":0,"exp_months":0,\n  "location":"","notice_days":"",\n  "current_ctc":"","expected_ctc":"",\n  "best_role_match":"","skills":[],\n  "summary":""\n}\nFor location match to: Bengaluru, Delhi / NCR, Mumbai, Hyderabad, Pune, Chennai, Kolkata, Remote / Other — or empty.\nFor best_role_match pick from: Sr. Backend Engineer, Product Manager — RTO, Data Analyst, SDE II — Frontend, DevOps Engineer, ML Engineer, UX Designer, Enterprise Sales Manager, Customer Success Manager — or empty.\nFor current_ctc/expected_ctc return annual INR as a plain number (e.g. 1200000) or empty.\nFor exp_years/exp_months return integers.\nFor notice_days return integer days or empty string.\nFor skills return up to 12 key skills as strings.\nFor summary write 2-3 crisp sentences about the candidate.',
+        messages: [{role:'user', content:[
+          {type:'document', source:{type:'base64', media_type:mediaType, data:b64}},
+          {type:'text', text:'Parse this resume and return JSON.'}
+        ]}]
+      })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(data) {
+      clearInterval(prog);
+      bar.style.width = '100%';
+      bar.style.background = 'linear-gradient(90deg,var(--green),var(--teal))';
+      var raw = data.content && data.content[0] && data.content[0].text || '';
+      raw = raw.replace(/```json|```/g,'').trim();
+      var p = JSON.parse(raw);
+
+      // Fill fields
+      if (p.first_name) document.getElementById('f-fname').value = p.first_name;
+      if (p.last_name)  document.getElementById('f-lname').value = p.last_name;
+      if (p.email)      document.getElementById('f-email').value = p.email;
+      if (p.phone)      document.getElementById('f-phone').value = p.phone;
+      if (p.linkedin)   document.getElementById('f-linkedin').value = p.linkedin;
+      if (p.dob)        document.getElementById('f-dob').value = p.dob;
+      if (p.exp_years != null && p.exp_years !== '') document.getElementById('f-exp-years').value = p.exp_years;
+      if (p.exp_months != null && p.exp_months !== '') document.getElementById('f-exp-months').value = p.exp_months;
+      if (p.notice_days) document.getElementById('f-notice-days').value = p.notice_days;
+      if (p.current_ctc)  document.getElementById('f-current-ctc').value = p.current_ctc;
+      if (p.expected_ctc) document.getElementById('f-expected-ctc').value = p.expected_ctc;
+      if (p.summary)    { document.getElementById('f-summary').value = p.summary; document.getElementById('ai-summary-badge').style.display='inline'; }
+      setSelectByText('f-gender', p.gender);
+      setSelectByText('f-location', p.location);
+      setSelectByText('f-role', p.best_role_match);
+
+      // Skills chips
+      if (p.skills && p.skills.length) {
+        document.getElementById('skills-chips').innerHTML = p.skills.map(function(s){
+          return '<span class="rc-tag" style="padding:5px 11px;font-size:12px;font-weight:600">'+s+'</span>';
+        }).join('');
+        document.getElementById('form-skills').style.display = 'block';
+      }
+
+      // Show AI-filled badges
+      document.getElementById('ai-filled-badge-info').style.display = 'inline-flex';
+      document.getElementById('ai-filled-badge-role').style.display = 'inline-flex';
+      document.getElementById('resume-status-pill').className = 'pill p-green';
+      document.getElementById('resume-status-pill').textContent = '✓ Parsed';
+      document.getElementById('resume-parse-status').textContent = '✦ Form auto-filled — review and edit below';
+      document.getElementById('resume-parse-status').style.color = 'var(--green)';
+      document.getElementById('ai-parse-badge').textContent = '✦ AI filled';
+      document.getElementById('ai-parse-badge').className = 'pill p-green';
+
+      setTimeout(function(){ document.getElementById('form-candidate-info').scrollIntoView({behavior:'smooth',block:'start'}); }, 300);
+      toast('Resume parsed — form auto-filled!', 'green');
+    })
+    .catch(function() {
+      clearInterval(prog);
+      bar.style.width = '100%'; bar.style.background = 'var(--red)';
+      document.getElementById('resume-status-pill').className = 'pill p-red';
+      document.getElementById('resume-status-pill').textContent = 'Parse failed';
+      document.getElementById('resume-parse-status').textContent = 'Could not parse. Fill the form manually.';
+      document.getElementById('resume-parse-status').style.color = 'var(--red)';
+      toast('Could not auto-parse — fill manually', 'amber');
+    });
+  };
+  reader.onerror = function(){ toast('Could not read file','red'); };
+  reader.readAsDataURL(file);
+}
+
+function setSelectByText(id, text) {
+  if (!text) return;
+  var sel = document.getElementById(id); if (!sel) return;
+  var lower = text.toLowerCase();
+  for (var i = 0; i < sel.options.length; i++) {
+    if (sel.options[i].text.toLowerCase().includes(lower) || lower.includes(sel.options[i].text.toLowerCase())) {
+      sel.selectedIndex = i; return;
+    }
+  }
+}
+
+function removeResume() {
+  document.getElementById('resume-file-input').value = '';
+  document.getElementById('resume-upload-zone').style.display = 'block';
+  document.getElementById('resume-preview').style.display = 'none';
+  document.getElementById('resume-progress-bar').style.width = '0%';
+  document.getElementById('resume-progress-bar').style.background = 'linear-gradient(90deg,var(--gk-orange),var(--amber))';
+  document.getElementById('ai-parse-badge').style.display = 'none';
+  document.getElementById('ai-filled-badge-info').style.display = 'none';
+  document.getElementById('ai-filled-badge-role').style.display = 'none';
+  document.getElementById('ai-summary-badge').style.display = 'none';
+  document.getElementById('form-skills').style.display = 'none';
+  document.getElementById('skills-chips').innerHTML = '';
+  toast('Resume removed', 'amber');
+}
+
+function resetReferForm() {
+  removeResume();
+  removeManualAttach();
+  ['f-fname','f-lname','f-email','f-phone','f-linkedin','f-summary','f-notes','f-current-ctc','f-expected-ctc','f-exp-years','f-notice-days','f-dob'].forEach(function(id){
+    var el = document.getElementById(id); if(el) el.value = '';
+  });
+  ['f-gender','f-location','f-role','f-stage','f-exp-months'].forEach(function(id){
+    var el = document.getElementById(id); if(el) el.selectedIndex = 0;
+  });
+  document.getElementById('form-skills').style.display = 'none';
+  setFormMode('manual');
+  document.getElementById('main').scrollTo(0,0);
+}
+
+
+function toast(msg,type){
+  
+  var bg=type==='green'?'#0D9E6A':type==='red'?'#DC2626':type==='amber'?'#D97706':'#0F2554';
+  var cont=document.getElementById('toasts');
+  var el=document.createElement('div');el.className='toast';
+  el.innerHTML='<div class="toast-dot" style="background:rgba(255,255,255,0.5)"></div>'+msg;
+  el.style.background=bg;
+  cont.appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transform='translateX(10px)';el.style.transition='all .25s';setTimeout(()=>el.remove(),260);},2800);
+}
+</script>
+<!-- GLOBAL FILTER POPOVERS (fixed position, outside scroll container) -->
+<div id="fp-global" style="position:fixed;top:0;left:0;width:0;height:0;z-index:99999;pointer-events:none">
+  <div class="filter-popover" id="pop-loc">
+    <div class="fp-header"><span>Location</span><button class="fp-clear-btn" onclick="clearPop('loc')">Clear</button></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="loc" data-val="Bengaluru"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Bengaluru</span></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="loc" data-val="Delhi"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Delhi</span></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="loc" data-val="Mumbai"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Mumbai</span></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="loc" data-val="Remote"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Remote</span></div>
+  </div>
+  <div class="filter-popover" id="pop-dept">
+    <div class="fp-header"><span>Department</span><button class="fp-clear-btn" onclick="clearPop('dept')">Clear</button></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="dept" data-val="Engineering"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Engineering</span></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="dept" data-val="Product"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Product</span></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="dept" data-val="Analytics"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Analytics</span></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="dept" data-val="Design"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Design</span></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="dept" data-val="Sales"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Sales</span></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="dept" data-val="Growth"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Growth</span></div>
+  </div>
+  <div class="filter-popover" id="pop-job">
+    <div class="fp-header"><span>Job Opportunity</span><button class="fp-clear-btn" onclick="clearPop('job')">Clear</button></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="job" data-val="sbe"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Sr. Backend Engineer</span></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="job" data-val="pm"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Product Manager — RTO</span></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="job" data-val="da"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Data Analyst</span></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="job" data-val="fe"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>SDE II — Frontend</span></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="job" data-val="do"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>DevOps Engineer</span></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="job" data-val="ml"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>ML Engineer</span></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="job" data-val="ux"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>UX Designer</span></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="job" data-val="sm"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Enterprise Sales Manager</span></div>
+<div class="fp-item" onclick="fpClick(this)" data-key="job" data-val="cs"><div class="fp-checkbox"><svg viewBox="0 0 8 8" fill="none"><path d="M1 4l2.5 2.5L7 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Customer Success Manager</span></div>
+  </div>
+</div>
+</body>
+</html>
